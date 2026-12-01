@@ -2544,6 +2544,9 @@
                 }
                 batchUsed = chosenBatch.batch;
                 deductStockFromBatch(med, batchIdx, qty);
+                if (typeof med.ralphStock === 'number') {
+                    med.ralphStock = Math.max(0, med.ralphStock - qty);
+                }
             }
 
             let cCode = '';
