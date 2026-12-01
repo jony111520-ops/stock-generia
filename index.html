@@ -404,7 +404,10 @@
                 <button type="button" onclick="copyTraceDiscrepancyReport()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-xs transition flex items-center justify-center gap-1.5">
                     <span>📋 Copiar Nota para Administración</span>
                 </button>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center justify-end gap-2">
+                    <button type="button" onclick="syncRalphToWebStock()" class="flex-1 sm:flex-none px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs shadow-sm transition">
+                        ✅ Igualar RalPharma a Web
+                    </button>
                     <button type="button" onclick="syncWebStockToRalph()" class="flex-1 sm:flex-none px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-xs shadow-sm transition">
                         ⚡ Igualar Web a RalPharma
                     </button>
@@ -720,7 +723,19 @@
 
                 <div>
                     <label id="txQuantityLabel" class="block text-xs font-bold text-slate-700 mb-1">Cantidad</label>
-                    <input type="number" id="txQuantity" min="1" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-lg font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <input type="number" id="txQuantity" min="1" inputmode="numeric" pattern="[0-9]*" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-lg font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+
+                <!-- Campo de Cliente / Farmacia para Egresos -->
+                <div id="txClientFieldGroup">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Cliente / Establecimiento Destino (RalPharma) *</label>
+                    <input list="clientsDataList" id="txClientInput" inputmode="numeric" placeholder="Ingrese código oficial (ej: 005992) o razón social..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <datalist id="clientsDataList"></datalist>
+                </div>
+
+                <div>
+                    <label id="txDocLabel" class="block text-xs font-bold text-slate-700 mb-1">N° Pedido / Remito Oficial</label>
+                    <input type="text" id="txDocRef" inputmode="numeric" required placeholder="Ej: PED-9042 o REM-0012" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                 </div>
 
                 <!-- Campo de Cliente / Farmacia para Egresos -->
@@ -2195,6 +2210,55 @@
             showToast(`✅ Stock igualado a RalPharma (${med.stock} ${med.unit}) y asentado en Actas`);
         }
 
+        function syncRalphToWebStock() {
+            const medId = document.getElementById('traceMedId').value;
+            const med = medications.find(m => m.id === medId);
+            if (!med || typeof med.ralphStock !== 'number') return;
+
+            normalizeMedBatches(med);
+            const prevRalph = med.ralphStock;
+            const targetWeb = med.stock;
+
+            if (prevRalph === targetWeb) {
+                closeRalphTraceModal();
+                return;
+            }
+
+            med.ralphStock = targetWeb;
+            med.ralphUpdatedAt = new Date().toLocaleString('es-AR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            logs.unshift({
+                id: 'log-' + Date.now(),
+                timestamp: new Date().toLocaleString('es-AR'),
+                medId: med.id,
+                medName: `${med.name} (${med.lab})`,
+                isControlled: isMedControlled(med),
+                type: 'IN',
+                qty: 0,
+                unit: med.unit,
+                batchUsed: med.batch,
+                docRef: 'VALIDACION-FISICA',
+                clientCode: '',
+                clientName: 'Validación Stock Físico Web',
+                operator: currentOperator,
+                balanceBefore: med.stock,
+                balanceAfter: med.stock,
+                notes: `RalPharma igualado al físico Web (${prevRalph} ➔ ${targetWeb} ${med.unit})`
+            });
+
+            saveMeds();
+            saveLogs();
+            closeRalphTraceModal();
+            renderApp();
+            showToast(`✅ RalPharma igualado al stock físico Web (${targetWeb} ${med.unit})`);
+        }
+
         function copyTraceDiscrepancyReport() {
             const medId = document.getElementById('traceMedId').value;
             const med = medications.find(m => m.id === medId);
@@ -2443,6 +2507,9 @@
             const fefoWarning = document.getElementById('txFefoWarningBox');
             const outBatchGroup = document.getElementById('txOutBatchSelectGroup');
             const inBatchGroup = document.getElementById('txInBatchFieldsGroup');
+            const qtyInput = document.getElementById('txQuantity');
+            const clientInput = document.getElementById('txClientInput');
+            const docInput = document.getElementById('txDocRef');
 
             const isCtrl = isMedControlled(med);
 
@@ -2458,6 +2525,9 @@
                 outBatchGroup.classList.add('hidden');
                 inBatchGroup.classList.remove('hidden');
 
+                if (qtyInput) qtyInput.setAttribute('inputmode', 'numeric');
+                if (docInput) docInput.setAttribute('inputmode', 'text');
+
                 document.getElementById('txInBatchCode').value = '';
                 document.getElementById('txInBatchExpiry').value = '';
             } else {
@@ -2469,6 +2539,10 @@
                 clientGroup.classList.remove('hidden');
                 outBatchGroup.classList.remove('hidden');
                 inBatchGroup.classList.add('hidden');
+
+                if (qtyInput) qtyInput.setAttribute('inputmode', 'numeric');
+                if (clientInput) clientInput.setAttribute('inputmode', 'numeric');
+                if (docInput) docInput.setAttribute('inputmode', 'numeric');
 
                 const batchSelect = document.getElementById('txOutBatchSelect');
                 batchSelect.innerHTML = med.batches.map((b, idx) => {
