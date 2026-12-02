@@ -36,12 +36,12 @@
 
     <!-- Top Navigation Header -->
     <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-col gap-2">
             
             <!-- Fila Superior: Logo + Operador Activo -->
             <div class="flex justify-between items-center gap-2">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-full bg-white p-0.5 flex items-center justify-center shadow-sm shrink-0 overflow-hidden border border-slate-700">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white p-0.5 flex items-center justify-center shadow-sm shrink-0 overflow-hidden border border-slate-700">
                         <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="100" cy="100" r="98" fill="#ffffff"/>
                             <g transform="translate(100,66) rotate(-22)">
@@ -62,14 +62,14 @@
                         </svg>
                     </div>
                     <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="font-bold text-base leading-tight tracking-tight">Droguería Generia</h1>
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="font-bold text-sm sm:text-base leading-tight tracking-tight">Droguería Generia</h1>
                             <span id="cloudStatusBadge" class="inline-flex items-center gap-1 text-[10px] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.2 rounded-full">
                                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                                 <span>Local</span>
                             </span>
                         </div>
-                        <p class="text-[11px] text-slate-400">Depósito Psicotrópicos</p>
+                        <p class="text-[10px] sm:text-[11px] text-slate-400">Depósito Psicotrópicos</p>
                     </div>
                 </div>
 
@@ -90,35 +90,49 @@
             <!-- Fila de Acciones -->
             <div class="flex flex-wrap items-center gap-1.5 pb-0.5">
                 <!-- Botón Mesa de Ingreso por Remito -->
-                <button onclick="openBatchInflowModal()" class="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 text-white rounded-lg text-xs font-black shadow-md border border-emerald-500 transition whitespace-nowrap">
-                    <span>📥 Ingreso Remito</span>
+                <button onclick="openBatchInflowModal()" class="flex items-center gap-1 px-2.5 py-1.5 bg-emerald-700 hover:bg-emerald-600 active:bg-emerald-800 text-white rounded-lg text-[11px] sm:text-xs font-black shadow-md border border-emerald-500 transition whitespace-nowrap">
+                    <span>📥 Remito</span>
                 </button>
 
                 <!-- Botón Subir Stock RalPharma -->
-                <button onclick="openRalphImportModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white rounded-lg text-xs font-bold shadow-sm border border-indigo-400 transition whitespace-nowrap">
-                    <span>📊 Stock Ralph</span>
+                <button onclick="openRalphImportModal()" class="flex items-center gap-1 px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white rounded-lg text-[11px] sm:text-xs font-bold shadow-sm border border-indigo-400 transition whitespace-nowrap">
+                    <span>📊 Ralph</span>
                 </button>
 
                 <!-- Botón Nuevo Fármaco -->
-                <button onclick="openNewMedModal()" class="flex items-center gap-1 px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold shadow-sm transition whitespace-nowrap">
+                <button onclick="openNewMedModal()" class="flex items-center gap-1 px-2 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[11px] sm:text-xs font-semibold shadow-sm transition whitespace-nowrap">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                    <span>+ Fármaco</span>
+                    <span>Fármaco</span>
                 </button>
 
                 <!-- Botón Libro de Actas -->
-                <button onclick="toggleAuditDrawer(true)" class="flex items-center gap-1 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold border border-slate-700 transition whitespace-nowrap">
+                <button onclick="toggleAuditDrawer(true)" class="flex items-center gap-1 px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-[11px] sm:text-xs font-semibold border border-slate-700 transition whitespace-nowrap">
                     <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                    <span>Actas & Pedidos</span>
+                    <span>Actas</span>
                 </button>
 
                 <!-- Menú Desplegable Flotante "Más" -->
                 <div class="relative inline-block text-left">
-                    <button onclick="toggleMoreMenu(event)" id="btnMoreMenu" class="flex items-center gap-1 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold border border-slate-700 transition whitespace-nowrap">
+                    <button onclick="toggleMoreMenu(event)" id="btnMoreMenu" class="flex items-center gap-1 px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-[11px] sm:text-xs font-semibold border border-slate-700 transition whitespace-nowrap">
                         <span>⚙️ Más</span>
                         <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </button>
-                    <div id="dropdownMoreMenu" class="hidden absolute right-0 sm:left-auto left-0 mt-2 w-60 rounded-xl shadow-2xl bg-white ring-1 ring-black ring-opacity-10 divide-y divide-slate-100 z-50">
+                    <div id="dropdownMoreMenu" class="hidden absolute right-0 mt-2 w-64 rounded-xl shadow-2xl bg-white ring-1 ring-black ring-opacity-10 divide-y divide-slate-100 z-50">
                         <div class="py-1">
+                            <button onclick="openTrazabilidadModal(); closeMoreMenu();" class="w-full text-left px-3.5 py-2.5 text-xs text-indigo-950 font-bold hover:bg-indigo-50 flex items-center gap-2">
+                                <span class="text-sm">🔍</span>
+                                <div>
+                                    <span class="block text-indigo-950 font-bold">Trazabilidad</span>
+                                    <span class="text-[10px] text-indigo-700 font-normal">Auditoría por laboratorio, lote y destino</span>
+                                </div>
+                            </button>
+                            <button onclick="openQuickStockQueryModal(); closeMoreMenu();" class="w-full text-left px-3.5 py-2.5 text-xs text-emerald-950 font-bold hover:bg-emerald-50 flex items-center gap-2">
+                                <span class="text-sm">📑</span>
+                                <div>
+                                    <span class="block text-emerald-950 font-bold">Consulta Rápida de Stock</span>
+                                    <span class="text-[10px] text-emerald-700 font-normal">Pegar lista de Calidad y emitir certificado</span>
+                                </div>
+                            </button>
                             <button onclick="openScannerModal(); closeMoreMenu();" class="w-full text-left px-3.5 py-2.5 text-xs text-sky-900 font-bold hover:bg-sky-50 flex items-center gap-2">
                                 <span class="text-sm">📷</span>
                                 <div>
@@ -160,34 +174,34 @@
                     </div>
                 </div>
 
-                <!-- Indicador compacto a la derecha de Más -->
-                <span id="headerRalphSyncBadge" class="inline-flex items-center text-[10px] bg-slate-800/90 text-slate-300 font-medium px-2 py-1 rounded-lg border border-slate-700/80 whitespace-nowrap ml-1">
-                    Última conciliación con RalPharma: <b id="headerRalphSyncDate" class="text-indigo-300 font-semibold ml-1">Sin registrar</b>
+                <!-- Indicador compacto -->
+                <span id="headerRalphSyncBadge" class="hidden sm:inline-flex items-center text-[10px] bg-slate-800/90 text-slate-300 font-medium px-2 py-1 rounded-lg border border-slate-700/80 whitespace-nowrap ml-auto">
+                    Conciliación Ralph: <b id="headerRalphSyncDate" class="text-indigo-300 font-semibold ml-1">Sin registrar</b>
                 </span>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 w-full flex flex-col gap-4 sm:gap-6">
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-6 flex-1 w-full flex flex-col gap-3.5 sm:gap-6">
 
         <!-- Top KPIs -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
-                <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block">Fármacos Registrados</span>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
+            <div class="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+                <span class="text-[10px] sm:text-[11px] font-medium text-slate-500 uppercase tracking-wider block">Fármacos Registrados</span>
                 <span id="kpiTotalSkus" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 block">0</span>
             </div>
-            <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
-                <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider block">Stock Total Unidades</span>
+            <div class="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+                <span class="text-[10px] sm:text-[11px] font-medium text-slate-500 uppercase tracking-wider block">Stock Total Unidades</span>
                 <span id="kpiTotalUnits" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 block">0</span>
             </div>
-            <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-rose-200 bg-rose-50/40 shadow-sm">
-                <span class="text-[11px] font-semibold text-rose-700 uppercase tracking-wider block">Alertas de Reposición</span>
+            <div class="bg-white p-3 sm:p-4 rounded-xl border border-rose-200 bg-rose-50/40 shadow-sm">
+                <span class="text-[10px] sm:text-[11px] font-semibold text-rose-700 uppercase tracking-wider block">Alertas Reposición</span>
                 <span id="kpiCriticalCount" class="text-xl sm:text-2xl font-bold text-rose-700 mt-0.5 block">0</span>
             </div>
-            <div onclick="setExpiryFilterQuick()" class="bg-white p-3.5 sm:p-4 rounded-xl border border-amber-200 bg-amber-50/40 shadow-sm cursor-pointer hover:bg-amber-100/50 transition">
+            <div onclick="setExpiryFilterQuick()" class="bg-white p-3 sm:p-4 rounded-xl border border-amber-200 bg-amber-50/40 shadow-sm cursor-pointer hover:bg-amber-100/50 transition">
                 <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-semibold text-amber-800 uppercase tracking-wider block">Vto. Corto (&lt; 12m)</span>
+                    <span class="text-[10px] sm:text-[11px] font-semibold text-amber-800 uppercase tracking-wider block">Vto. Corto (&lt; 12m)</span>
                     <span class="text-[9px] bg-amber-200 text-amber-900 font-bold px-1 py-0.2 rounded">FEFO</span>
                 </div>
                 <span id="kpiExpiryNearCount" class="text-xl sm:text-2xl font-bold text-amber-700 mt-0.5 block">0</span>
@@ -195,8 +209,8 @@
         </div>
 
         <!-- Filter and Search Card -->
-        <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-3">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3">
+        <div class="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-2.5 sm:gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3">
                 <div class="md:col-span-5 relative">
                     <svg class="w-4 h-4 absolute left-3 top-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     <input type="text" id="searchInput" oninput="renderApp()" placeholder="Buscar psicotrópico, lote, cliente o código..." class="w-full pl-9 pr-9 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
@@ -205,32 +219,34 @@
                     </button>
                 </div>
 
-                <div class="md:col-span-3">
-                    <select id="filterPresentation" onchange="renderApp()" class="w-full py-2 px-3 border border-slate-300 rounded-lg text-sm bg-white text-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                        <option value="ALL">📦 Todas las Presentaciones</option>
-                        <option value="Cajas estuchadas">Cajas estuchadas</option>
-                        <option value="Blisters sueltos">Blisters sueltos (Hospitalario)</option>
-                        <option value="Ampollas">Ampollas</option>
-                    </select>
-                </div>
+                <div class="grid grid-cols-2 md:col-span-7 md:grid-cols-7 gap-2">
+                    <div class="md:col-span-3">
+                        <select id="filterPresentation" onchange="renderApp()" class="w-full py-2 px-2.5 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <option value="ALL">📦 Presentación</option>
+                            <option value="Cajas estuchadas">Cajas estuchadas</option>
+                            <option value="Blisters sueltos">Blisters sueltos</option>
+                            <option value="Ampollas">Ampollas</option>
+                        </select>
+                    </div>
 
-                <div class="md:col-span-4">
-                    <select id="filterStatus" onchange="renderApp()" class="w-full py-2 px-3 border border-slate-300 rounded-lg text-sm bg-white text-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                        <option value="ALL">🟢 Todos los Estados</option>
-                        <option value="CONTROLLED">🟡 Solo Fármacos Controlados (Recuadro Amarillo)</option>
-                        <option value="RALPH_DIFF">🔍 Con Diferencia vs RalPharma</option>
-                        <option value="LOW">⚠️ Stock Crítico (Bajo Mínimo)</option>
-                        <option value="EXP_SHORT">⏳ Vencimiento Corto (&lt; 12 meses)</option>
-                        <option value="EXP_CRITICAL">🚨 Vto. Urgente (&lt; 60 días)</option>
-                        <option value="OK">✔️ Stock Óptimo</option>
-                    </select>
+                    <div class="md:col-span-4">
+                        <select id="filterStatus" onchange="renderApp()" class="w-full py-2 px-2.5 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <option value="ALL">🟢 Todos los Estados</option>
+                            <option value="CONTROLLED">🟡 Controlados</option>
+                            <option value="RALPH_DIFF">🔍 Dif. RalPharma</option>
+                            <option value="LOW">⚠️ Stock Crítico</option>
+                            <option value="EXP_SHORT">⏳ Vto. Corto (&lt;12m)</option>
+                            <option value="EXP_CRITICAL">🚨 Vto. Urgente</option>
+                            <option value="OK">✔️ Stock Óptimo</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
             <!-- Laboratorios Oficiales -->
-            <div class="border-t border-slate-100 pt-2.5">
+            <div class="border-t border-slate-100 pt-2">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Laboratorios / Proveedores:</span>
+                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Laboratorios / Proveedores:</span>
                     <button onclick="openManageLabsModal()" class="text-xs text-slate-600 hover:text-slate-900 font-semibold underline">Gestionar</button>
                 </div>
                 <div id="labPillContainer" class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar">
@@ -241,28 +257,85 @@
 
         <!-- Inventory Grid -->
         <div>
-            <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center justify-between mb-2">
                 <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
                     <span>Fármacos en Depósito</span>
                     <span id="filteredCountBadge" class="bg-slate-200 text-slate-700 text-xs py-0.5 px-2 rounded-full font-semibold">0</span>
                 </h2>
-                <span class="text-xs text-slate-500">Multi-Lote FEFO • 🟡 Amarillo = Controlado</span>
+                <span class="text-[11px] text-slate-500">FEFO • 🟡 Controlado</span>
             </div>
 
-            <div id="inventoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div id="inventoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5">
                 <!-- Cards injected -->
             </div>
 
             <!-- Empty State -->
             <div id="emptyState" class="hidden text-center py-10 bg-white rounded-xl border border-slate-200">
                 <p class="text-slate-600 font-semibold text-sm">No se encontraron productos con los filtros aplicados</p>
-                <p class="text-xs text-slate-400 mt-1">Podés crear uno con el botón "+ Fármaco" o cargar un remito con "📥 Ingreso Remito"</p>
+                <p class="text-xs text-slate-400 mt-1">Podés crear uno con el botón "+ Fármaco" o cargar un remito con "📥 Remito"</p>
             </div>
         </div>
     </main>
 
+    <!-- Modal: Consulta Rápida de Stock (Para Control de Calidad / DT) -->
+    <div id="quickStockQueryModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[95vh]">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+                <div class="flex items-center gap-2">
+                    <div class="p-2 bg-emerald-100 text-emerald-900 rounded-xl border border-emerald-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">Consulta Rápida de Stock</h3>
+                        <p class="text-[11px] text-slate-500">Pegá el listado pedido por Control de Calidad y generá la respuesta oficial por lote</p>
+                    </div>
+                </div>
+                <button onclick="closeQuickStockQueryModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="space-y-3 overflow-y-auto custom-scrollbar pr-1 flex-1">
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-black text-emerald-950">1. Pegá acá la lista de productos (un renglón por producto):</label>
+                        <button type="button" onclick="clearQuickStockQuery()" class="text-[11px] text-slate-500 hover:text-rose-600 font-semibold">Limpiar</button>
+                    </div>
+                    <textarea id="quickStockInputList" rows="4" oninput="processQuickStockQuery()" placeholder="- Pregabalina 150 x 14 comp Vannier (hosp)&#10;- Clonazepam Denver Farma 0,5 X 60 comp (Est)&#10;- Clonazepam 2mg x 15 comp rospaw (hosp)" class="w-full p-2.5 border border-emerald-300 rounded-xl text-xs font-medium bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                    <p class="text-[10px] text-emerald-800">Detecta automáticamente droga, concentración, laboratorio y presentación (Hospitalario / Estuchado) incluso con abreviaturas.</p>
+                </div>
+
+                <!-- Resultados visualizados -->
+                <div id="quickStockMatchesContainer" class="space-y-2"></div>
+
+                <!-- Vista previa de respuesta profesional lista para enviar -->
+                <div id="quickStockReportBox" class="hidden space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-slate-800">2. Certificado / Respuesta Oficial (Lista para WhatsApp o Mail):</span>
+                        <span id="quickStockSummaryBadge" class="text-[10px] font-bold bg-slate-200 text-slate-800 px-2 py-0.5 rounded-full">0 productos</span>
+                    </div>
+                    <textarea id="quickStockFormattedOutput" rows="7" readonly class="w-full p-3 bg-slate-900 text-emerald-300 border border-slate-700 rounded-xl font-mono text-xs leading-relaxed select-all focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 mt-3">
+                <button type="button" onclick="downloadQuickStockCSV()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-xs transition flex items-center gap-1.5">
+                    <span>📥 Exportar Excel/CSV</span>
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="shareQuickStockWhatsApp()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs shadow-sm transition flex items-center gap-1.5">
+                        <span>💬 Enviar WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="copyQuickStockReport()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg text-xs shadow-sm transition">
+                        📋 Copiar Respuesta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal: Mesa de Entrada - Ingreso por Remito -->
-    <div id="batchInflowModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="batchInflowModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2.5 sm:p-4">
         <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 max-h-[95vh] flex flex-col">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <div class="flex items-center gap-2">
@@ -270,8 +343,8 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-black text-slate-900">Mesa de Entrada: Ingreso por Remito</h3>
-                        <p class="text-xs text-slate-500">Incorporación de lotes individuales bajo criterio FEFO sin sobrescritura</p>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">Mesa de Entrada: Ingreso por Remito</h3>
+                        <p class="text-[11px] text-slate-500">Incorporación de lotes individuales bajo criterio FEFO</p>
                     </div>
                 </div>
                 <button onclick="closeBatchInflowModal()" class="text-slate-400 hover:text-slate-600 p-1">
@@ -284,15 +357,15 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 text-xs text-indigo-950 font-bold">
                         <span>🔄 Puente Desacoplado:</span>
-                        <span class="font-normal text-indigo-800 text-[11px]">Cargar pase enviado desde PC de Ingresos</span>
+                        <span class="font-normal text-indigo-800 text-[11px]">Cargar pase de Ingresos</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <label class="px-2.5 py-1 bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-lg text-[11px] font-bold cursor-pointer transition">
-                            <span>📁 Archivo Pase</span>
+                            <span>📁 Archivo</span>
                             <input type="file" accept=".txt,.csv" onchange="handlePaseFileUpload(event)" class="hidden">
                         </label>
                         <button type="button" onclick="toggleBatchPaseBox()" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-[11px] font-bold shadow-xs transition">
-                            📋 Pegar Pase de Ingresos
+                            📋 Pegar Pase
                         </button>
                     </div>
                 </div>
@@ -306,14 +379,14 @@
             </div>
 
             <!-- Cabecera de Remito -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 mb-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200 mb-3">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">N° de Remito Proveedor *</label>
                     <input type="text" id="batchRemitoNum" placeholder="Ej: REM-00045892" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold uppercase focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Proveedor / Laboratorio de Origen *</label>
-                    <input list="batchSupplierList" id="batchSupplierInput" placeholder="Ingrese código o razón social..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <input list="batchSupplierList" id="batchSupplierInput" placeholder="Código o razón social..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                     <datalist id="batchSupplierList"></datalist>
                 </div>
             </div>
@@ -326,19 +399,19 @@
                 </button>
             </div>
 
-            <div id="batchInflowRows" class="flex-1 overflow-y-auto custom-scrollbar space-y-2.5 pr-1 max-h-[45vh] border border-slate-200 rounded-xl p-2.5 bg-slate-50/50">
+            <div id="batchInflowRows" class="flex-1 overflow-y-auto custom-scrollbar space-y-2.5 pr-1 max-h-[45vh] border border-slate-200 rounded-xl p-2 bg-slate-50/50">
                 <!-- Rows injected -->
             </div>
 
             <datalist id="batchMedsDataList"></datalist>
 
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100 mt-3">
-                <span class="text-[11px] text-slate-500">Operador responsable: <b id="batchOperatorLabel">Jony</b></span>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="closeBatchInflowModal()" class="px-3.5 py-2 border border-slate-300 text-slate-700 font-semibold rounded-lg text-xs hover:bg-slate-50">Cancelar</button>
-                    <button type="button" onclick="confirmBatchInflow()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs shadow-md transition flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 mt-3">
+                <span class="text-[11px] text-slate-500">Operador: <b id="batchOperatorLabel">Jony</b></span>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="closeBatchInflowModal()" class="px-3 py-2 border border-slate-300 text-slate-700 font-semibold rounded-lg text-xs hover:bg-slate-50">Cancelar</button>
+                    <button type="button" onclick="confirmBatchInflow()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs shadow-md transition flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                        <span>Confirmar e Ingresar Todo al Stock</span>
+                        <span>Confirmar Ingreso</span>
                     </button>
                 </div>
             </div>
@@ -346,16 +419,16 @@
     </div>
 
     <!-- Modal: Rastrear Diferencia RalPharma vs Web -->
-    <div id="ralphTraceModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
+    <div id="ralphTraceModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[94vh]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <div class="flex items-center gap-2">
                     <div class="p-2 bg-rose-100 text-rose-700 rounded-xl">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-black text-slate-900">Rastreo de Diferencia vs RalPharma</h3>
-                        <p id="traceMedSubtitle" class="text-xs text-slate-500 font-semibold"></p>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">Rastreo vs RalPharma</h3>
+                        <p id="traceMedSubtitle" class="text-[11px] text-slate-500 font-semibold"></p>
                     </div>
                 </div>
                 <button onclick="closeRalphTraceModal()" class="text-slate-400 hover:text-slate-600 p-1">
@@ -366,23 +439,23 @@
             <input type="hidden" id="traceMedId">
 
             <!-- Comparativa Numérica -->
-            <div class="grid grid-cols-3 gap-2.5 mb-3">
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-center">
-                    <span class="text-[10px] font-bold uppercase text-slate-500 block">Stock Web (Físico)</span>
-                    <span id="traceWebStock" class="text-xl font-black text-slate-900">0</span>
+            <div class="grid grid-cols-3 gap-2 mb-3">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 text-center">
+                    <span class="text-[9px] sm:text-[10px] font-bold uppercase text-slate-500 block">Stock Web</span>
+                    <span id="traceWebStock" class="text-base sm:text-xl font-black text-slate-900">0</span>
                 </div>
-                <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 text-center">
-                    <span class="text-[10px] font-bold uppercase text-indigo-800 block">Stock RalPharma</span>
-                    <span id="traceRalphStock" class="text-xl font-black text-indigo-950">0</span>
+                <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2 text-center">
+                    <span class="text-[9px] sm:text-[10px] font-bold uppercase text-indigo-800 block">Stock Ralph</span>
+                    <span id="traceRalphStock" class="text-base sm:text-xl font-black text-indigo-950">0</span>
                 </div>
-                <div id="traceDiffBox" class="bg-rose-50 border border-rose-300 rounded-xl p-2.5 text-center">
-                    <span class="text-[10px] font-bold uppercase text-rose-800 block">Diferencia</span>
-                    <span id="traceDiffValue" class="text-xl font-black text-rose-700">0</span>
+                <div id="traceDiffBox" class="bg-rose-50 border border-rose-300 rounded-xl p-2 text-center">
+                    <span class="text-[9px] sm:text-[10px] font-bold uppercase text-rose-800 block">Diferencia</span>
+                    <span id="traceDiffValue" class="text-base sm:text-xl font-black text-rose-700">0</span>
                 </div>
             </div>
 
             <!-- Diagnóstico Técnico -->
-            <div id="traceDiagnosisBanner" class="p-3 rounded-xl border text-xs mb-3 leading-snug"></div>
+            <div id="traceDiagnosisBanner" class="p-2.5 rounded-xl border text-xs mb-3 leading-snug"></div>
 
             <!-- Desglose de Lotes Activos -->
             <div class="mb-3">
@@ -402,16 +475,16 @@
             <!-- Acciones de Resolución Rápida -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-3 border-t border-slate-100">
                 <button type="button" onclick="copyTraceDiscrepancyReport()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-xs transition flex items-center justify-center gap-1.5">
-                    <span>📋 Copiar Nota para Administración</span>
+                    <span>📋 Copiar Nota Administración</span>
                 </button>
-                <div class="flex flex-wrap items-center justify-end gap-2">
-                    <button type="button" onclick="syncRalphToWebStock()" class="flex-1 sm:flex-none px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs shadow-sm transition">
-                        ✅ Igualar RalPharma a Web
+                <div class="grid grid-cols-2 sm:flex items-center justify-end gap-1.5">
+                    <button type="button" onclick="syncRalphToWebStock()" class="px-2.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-[11px] sm:text-xs shadow-sm transition text-center">
+                        ✅ Igualar Ralph a Web
                     </button>
-                    <button type="button" onclick="syncWebStockToRalph()" class="flex-1 sm:flex-none px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-xs shadow-sm transition">
-                        ⚡ Igualar Web a RalPharma
+                    <button type="button" onclick="syncWebStockToRalph()" class="px-2.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-[11px] sm:text-xs shadow-sm transition text-center">
+                        ⚡ Igualar Web a Ralph
                     </button>
-                    <button type="button" onclick="closeRalphTraceModal()" class="px-3 py-2 border border-slate-300 text-slate-700 font-semibold rounded-lg text-xs hover:bg-slate-50 transition">
+                    <button type="button" onclick="closeRalphTraceModal()" class="col-span-2 sm:col-span-1 px-3 py-2 border border-slate-300 text-slate-700 font-semibold rounded-lg text-xs hover:bg-slate-50 transition">
                         Cerrar
                     </button>
                 </div>
@@ -420,8 +493,8 @@
     </div>
 
     <!-- Modal: Barcode Camera Scanner -->
-    <div id="scannerModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+    <div id="scannerModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl border border-slate-200">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <div class="flex items-center gap-2">
                     <div class="p-1.5 bg-sky-100 text-sky-700 rounded-lg">
@@ -467,8 +540,8 @@
     </div>
 
     <!-- Modal: Packing Check (Verificador de Despacho) -->
-    <div id="packingCheckerModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
+    <div id="packingCheckerModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <div class="flex items-center gap-2">
                     <div class="p-1.5 bg-indigo-100 text-indigo-700 rounded-lg">
@@ -523,16 +596,16 @@
     </div>
 
     <!-- Modal: Subir Stock Semanal RalPharma -->
-    <div id="ralphImportModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
+    <div id="ralphImportModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <div class="flex items-center gap-2">
                     <div class="p-2 bg-indigo-100 text-indigo-700 rounded-xl">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-black text-slate-900">Conciliación Semanal: Importar Stock RalPharma</h3>
-                        <p class="text-xs text-slate-500">Auditoría comparativa entre existencias ERP y registro físico de depósito</p>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">Conciliación Semanal RalPharma</h3>
+                        <p class="text-[11px] text-slate-500">Auditoría comparativa ERP vs depósito físico</p>
                     </div>
                 </div>
                 <button onclick="closeRalphImportModal()" class="text-slate-400 hover:text-slate-600 p-1">
@@ -542,8 +615,8 @@
 
             <div class="space-y-3 overflow-y-auto custom-scrollbar pr-1 flex-1">
                 <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 text-xs text-indigo-950 space-y-1">
-                    <p class="font-bold">Procedimiento de importación desde ERP RalPharma:</p>
-                    <p class="text-[11px] text-indigo-800">Seleccione un archivo tabular <b>(.csv / .txt)</b> o pegue las columnas de planilla de cálculo (Denominación del artículo y Saldo en stock) en el campo inferior.</p>
+                    <p class="font-bold">Importación desde ERP RalPharma:</p>
+                    <p class="text-[11px] text-indigo-800">Seleccione un archivo <b>(.csv / .txt)</b> o pegue las columnas de planilla (Denominación + Saldo).</p>
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
@@ -552,13 +625,13 @@
                         <input type="file" id="ralphFileInput" accept=".csv,.txt,.tsv" onchange="handleRalphFileUpload(event)" class="hidden">
                     </label>
                     <button type="button" onclick="clearRalphComparisonData()" class="px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-lg border border-rose-200 transition">
-                        🗑️ Depurar datos de conciliación previos
+                        🗑️ Depurar datos previos
                     </button>
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs font-bold text-slate-700">Datos tabulares de RalPharma (Artículo + Saldo):</label>
+                        <label class="text-xs font-bold text-slate-700">Datos tabulares (Artículo + Saldo):</label>
                         <span id="ralphLastSyncInfo" class="text-[10px] text-slate-400"></span>
                     </div>
                     <textarea id="ralphPasteTextarea" rows="7" placeholder="Formato tabular (Excel / RalPharma):&#10;Clonazepam 2mg x 30&#9;45&#10;Tramadol 50mg x 20 comp&#9;38&#10;Quetiapina 100mg x 30&#9;28" class="w-full p-2.5 border border-slate-300 rounded-xl font-mono text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
@@ -568,15 +641,15 @@
             <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 mt-3">
                 <button type="button" onclick="closeRalphImportModal()" class="px-3.5 py-2 border border-slate-300 text-slate-700 font-semibold rounded-lg text-xs hover:bg-slate-50 transition">Cancelar</button>
                 <button type="button" onclick="processRalphStockImport()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-xs shadow-md transition flex items-center gap-1.5">
-                    <span>📊 Procesar y Calcular Diferencias</span>
+                    <span>📊 Calcular Diferencias</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal: Clientes RalPharma (Con Carga Masiva y Sincronización Nube) -->
-    <div id="clientsModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
+    <!-- Modal: Clientes RalPharma -->
+    <div id="clientsModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <div class="flex items-center gap-2">
                     <div class="p-1.5 bg-emerald-100 text-emerald-700 rounded-lg">
@@ -602,7 +675,7 @@
                 </button>
             </div>
 
-            <!-- Panel de Carga Masiva desde Excel / RalPharma -->
+            <!-- Panel de Carga Masiva -->
             <div id="clientImportBox" class="hidden mb-3 p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
                 <p class="text-[11px] font-bold text-slate-700">Pegar desde Excel (Columna A: N° Cliente | Columna B: Razón Social):</p>
                 <textarea id="clientBulkTextarea" rows="5" placeholder="005212&#9;ALMAFUERTE SC&#10;001616&#9;DEL CENTRO&#10;005992&#9;FCIA. VACCAREZZA" class="w-full p-2 border border-slate-300 rounded-lg font-mono text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
@@ -621,8 +694,8 @@
     </div>
 
     <!-- Modal: Sales Expiration Report -->
-    <div id="expiryReportModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+    <div id="expiryReportModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-slate-200">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <div class="flex items-center gap-2">
                     <div class="p-1.5 bg-amber-100 text-amber-700 rounded-lg">
@@ -643,7 +716,7 @@
             <div class="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                 <button onclick="shareReportWhatsApp()" class="flex items-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                    <span>Enviar a WhatsApp</span>
+                    <span>WhatsApp Ventas</span>
                 </button>
                 <div class="flex items-center gap-2">
                     <button onclick="copySalesReportText()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg text-xs transition">Copiar</button>
@@ -654,12 +727,12 @@
     </div>
 
     <!-- Modal: Stock Entry / Exit Transaction (Multi-Lote FEFO + Cliente RalPharma) -->
-    <div id="txModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto custom-scrollbar">
+    <div id="txModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl border border-slate-200 max-h-[94vh] overflow-y-auto custom-scrollbar">
             <div class="flex items-start justify-between mb-3 pb-2.5 border-b border-slate-100">
                 <div>
                     <span id="txModalBadge" class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full"></span>
-                    <h3 id="txModalTitle" class="text-base font-bold text-slate-900 mt-1">Registrar Movimiento</h3>
+                    <h3 id="txModalTitle" class="text-sm sm:text-base font-bold text-slate-900 mt-1">Registrar Movimiento</h3>
                     <p id="txModalDrug" class="text-xs text-slate-500"></p>
                 </div>
                 <button onclick="closeTxModal()" class="text-slate-400 hover:text-slate-600 p-1">
@@ -668,22 +741,22 @@
             </div>
 
             <!-- Banner Alerta de Control Especial -->
-            <div id="txControlledAlertBanner" class="hidden mb-3 p-3 bg-amber-50 border-2 border-amber-400 rounded-xl text-xs space-y-1">
+            <div id="txControlledAlertBanner" class="hidden mb-3 p-2.5 bg-amber-50 border-2 border-amber-400 rounded-xl text-xs space-y-1">
                 <div class="flex items-center gap-1.5 text-amber-950 font-black">
                     <span class="text-base">📋</span>
-                    <span>PROTOCOLO DE CONTROL ESPECIAL OBLIGATORIO</span>
+                    <span>PROTOCOLO DE CONTROL ESPECIAL</span>
                 </div>
                 <p class="text-[11px] text-amber-900 leading-snug">
-                    Sustancia sujeta a trazabilidad estricta. Efectúe el asiento manual en la planilla foliada consignando <u>Código de Cliente</u>, <u>Cantidad</u> y <u>Número de Lote</u>.
+                    Sustancia sujeta a trazabilidad estricta. Consigne <u>Código de Cliente</u>, <u>Cantidad</u> y <u>Número de Lote</u>.
                 </p>
             </div>
 
-            <!-- Advertencia FEFO si elige un lote más nuevo habiendo uno más viejo -->
+            <!-- Advertencia FEFO -->
             <div id="txFefoWarningBox" class="hidden mb-3 p-2.5 bg-rose-50 border border-rose-300 rounded-xl text-xs text-rose-900 flex items-start gap-2">
                 <span class="text-base">🚨</span>
                 <div>
                     <span class="font-bold block">Desviación de Criterio FEFO:</span>
-                    <span id="txFefoWarningMsg">Existe un lote con fecha de caducidad anterior y saldo disponible. Priorice su despacho salvo indicación técnica expresa.</span>
+                    <span id="txFefoWarningMsg">Existe un lote con fecha de caducidad anterior y saldo disponible.</span>
                 </div>
             </div>
 
@@ -693,7 +766,7 @@
 
                 <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
                     <div>
-                        <span class="text-slate-500 block text-[11px]">Stock Total Acumulado:</span>
+                        <span class="text-slate-500 block text-[11px]">Stock Total:</span>
                         <span id="txCurrentStock" class="font-bold text-slate-800 text-sm">0</span>
                     </div>
                     <div class="text-right">
@@ -702,9 +775,9 @@
                     </div>
                 </div>
 
-                <!-- Selector de Lote para Egreso (Multi-Lote) -->
+                <!-- Selector de Lote para Egreso -->
                 <div id="txOutBatchSelectGroup">
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Lote Físico a Despachar (Ordenado por FEFO) *</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Lote Físico a Despachar (FEFO) *</label>
                     <select id="txOutBatchSelect" onchange="onTxOutBatchChange()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-mono font-bold bg-white text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                     </select>
                 </div>
@@ -722,19 +795,19 @@
                 </div>
 
                 <div>
-                    <label id="txQuantityLabel" class="block text-xs font-bold text-slate-700 mb-1">Cantidad</label>
+                    <label id="txQuantityLabel" class="block text-xs font-bold text-slate-700 mb-1">Cantidad *</label>
                     <input type="number" id="txQuantity" min="1" inputmode="numeric" pattern="[0-9]*" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-lg font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                 </div>
 
                 <!-- Campo de Cliente / Farmacia para Egresos -->
                 <div id="txClientFieldGroup">
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Cliente / Establecimiento Destino (RalPharma) *</label>
-                    <input list="clientsDataList" id="txClientInput" inputmode="numeric" placeholder="Ingrese código oficial (ej: 005992) o razón social..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Cliente / Farmacia Destino (RalPharma) *</label>
+                    <input list="clientsDataList" id="txClientInput" inputmode="numeric" placeholder="Código oficial (ej: 005992) o razón social..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                     <datalist id="clientsDataList"></datalist>
                 </div>
 
                 <div>
-                    <label id="txDocLabel" class="block text-xs font-bold text-slate-700 mb-1">N° Pedido / Remito Oficial</label>
+                    <label id="txDocLabel" class="block text-xs font-bold text-slate-700 mb-1">N° Pedido / Remito Oficial *</label>
                     <input type="text" id="txDocRef" inputmode="numeric" required placeholder="Ej: PED-9042 o REM-0012" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                 </div>
 
@@ -744,24 +817,24 @@
                 </div>
 
                 <div class="flex items-center gap-2 pt-2">
-                    <button type="button" onclick="closeTxModal()" class="w-1/2 py-2 px-3 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition">Cancelar</button>
-                    <button type="submit" id="txSubmitBtn" class="w-1/2 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Confirmar</button>
+                    <button type="button" onclick="closeTxModal()" class="w-1/2 py-2.5 px-3 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition">Cancelar</button>
+                    <button type="submit" id="txSubmitBtn" class="w-1/2 py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Confirmar</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Modal: Planilla de Control Especial -->
-    <div id="controlledPlanillaModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+    <!-- Modal: Planilla de Control Especial (Responsive Mobile Cards + Desktop Table) -->
+    <div id="controlledPlanillaModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-3.5 sm:p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[95vh]">
+            <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 mb-2.5">
                 <div class="flex items-center gap-2">
-                    <div class="p-2 bg-amber-100 text-amber-900 rounded-xl border border-amber-300">
+                    <div class="p-1.5 sm:p-2 bg-amber-100 text-amber-900 rounded-xl border border-amber-300">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                     </div>
                     <div>
-                        <h3 class="text-base font-black text-amber-950">Planilla Oficial de Control Especial</h3>
-                        <p class="text-xs text-amber-800">Registro exclusivo de egresos de sustancias sujetas a trazabilidad estricta</p>
+                        <h3 class="text-sm sm:text-base font-black text-amber-950">Planilla de Control Especial</h3>
+                        <p class="text-[11px] text-amber-800">Salidas de sustancias sujetas a trazabilidad estricta</p>
                     </div>
                 </div>
                 <button onclick="closeControlledPlanillaModal()" class="text-slate-400 hover:text-slate-600 p-1">
@@ -769,20 +842,47 @@
                 </button>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-3">
-                <input type="text" id="controlledPlanillaSearch" oninput="renderControlledPlanillaTable()" placeholder="Buscar cliente, fármaco controlado o lote..." class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
-                <div class="flex items-center gap-2">
-                    <button onclick="copyControlledPlanillaText()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-bold transition flex items-center gap-1">
-                        <span>📋 Copiar Formato Planilla</span>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 mb-2.5">
+                <input type="text" id="controlledPlanillaSearch" oninput="renderControlledPlanillaTable()" placeholder="Buscar cliente, fármaco o lote..." class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                <div class="grid grid-cols-2 sm:flex items-center gap-1.5">
+                    <button onclick="copyControlledPlanillaText()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1">
+                        <span>📋 Copiar</span>
                     </button>
-                    <button onclick="downloadControlledPlanillaCSV()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg text-xs font-black transition flex items-center gap-1 shadow-sm">
-                        <span>📥 Exportar Excel/CSV</span>
+                    <button onclick="downloadControlledPlanillaCSV()" class="px-2.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg text-[11px] sm:text-xs font-black transition flex items-center justify-center gap-1 shadow-sm">
+                        <span>📥 Excel/CSV</span>
                     </button>
                 </div>
             </div>
 
-            <div class="flex-1 overflow-y-auto custom-scrollbar border border-amber-200 rounded-xl">
-                <table class="w-full text-left text-xs text-slate-700 divide-y divide-slate-200">
+            <!-- Filtros de Auditoría -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-2.5 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200">
+                <div class="sm:col-span-4">
+                    <label class="block text-[10px] font-black uppercase text-amber-950 mb-0.5">📅 Día Exacto</label>
+                    <div class="flex items-center gap-1">
+                        <input type="date" id="controlledPlanillaDate" onchange="renderControlledPlanillaTable()" class="flex-1 px-2 py-1.5 border border-amber-300 rounded-lg text-xs bg-white font-semibold text-slate-800 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <button type="button" onclick="setControlledPlanillaToday()" class="px-2.5 py-1.5 bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold rounded-lg text-[11px] whitespace-nowrap">Hoy</button>
+                    </div>
+                </div>
+                <div class="sm:col-span-6">
+                    <label class="block text-[10px] font-black uppercase text-amber-950 mb-0.5">💊 Fármaco Controlado</label>
+                    <select id="controlledPlanillaMedFilter" onchange="renderControlledPlanillaTable()" class="w-full px-2 py-1.5 border border-amber-300 rounded-lg text-xs bg-white font-semibold text-slate-800 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <option value="ALL">Todos los fármacos controlados</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-2 flex items-end">
+                    <button type="button" onclick="resetControlledPlanillaFilters()" class="w-full py-1.5 px-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-bold transition">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenedor Scrollable: Tarjetas en Celular + Tabla en PC -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar border border-amber-200 rounded-xl bg-amber-50/20">
+                <!-- Vista Móvil (Tarjetas Apiladas) -->
+                <div id="controlledPlanillaMobileCards" class="md:hidden divide-y divide-amber-200/70 bg-white"></div>
+
+                <!-- Vista Escritorio (Tabla) -->
+                <table class="hidden md:table w-full text-left text-xs text-slate-700 divide-y divide-slate-200">
                     <thead class="bg-amber-100 text-[10px] font-black uppercase tracking-wider text-amber-950 sticky top-0">
                         <tr>
                             <th class="py-2.5 px-3">Fecha/Hora</th>
@@ -799,16 +899,140 @@
                 </table>
             </div>
 
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100 mt-3 text-xs text-slate-500">
-                <span id="controlledPlanillaTotalBadge">Mostrando 0 salidas de controlados</span>
-                <button onclick="closeControlledPlanillaModal()" class="px-4 py-1.5 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition">Cerrar</button>
+            <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 mt-2.5 text-[11px] sm:text-xs text-slate-500">
+                <span id="controlledPlanillaTotalBadge" class="font-semibold text-amber-950">0 salidas</span>
+                <button onclick="closeControlledPlanillaModal()" class="px-3.5 py-1.5 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Trazabilidad Integral (Responsive Mobile Cards + Desktop Table) -->
+    <div id="trazabilidadModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-5xl w-full p-3.5 sm:p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[95vh]">
+            <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 mb-2.5">
+                <div class="flex items-center gap-2">
+                    <div class="p-1.5 sm:p-2 bg-indigo-100 text-indigo-900 rounded-xl border border-indigo-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">Trazabilidad</h3>
+                        <p class="text-[11px] text-slate-500">Auditoría integral por laboratorio, lote y destino</p>
+                    </div>
+                </div>
+                <button onclick="closeTrazabilidadModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Panel de Filtros Avanzados -->
+            <div class="grid grid-cols-2 sm:grid-cols-12 gap-2 mb-2.5 bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-200">
+                <div class="col-span-2 sm:col-span-3">
+                    <label class="block text-[10px] font-black uppercase text-indigo-950 mb-0.5">🏭 Laboratorio</label>
+                    <select id="trazLabFilter" onchange="renderTrazabilidadView()" class="w-full px-2 py-1.5 border border-indigo-300 rounded-lg text-xs bg-white font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="ALL">Todos los laboratorios</option>
+                    </select>
+                </div>
+                <div class="col-span-2 sm:col-span-4">
+                    <label class="block text-[10px] font-black uppercase text-indigo-950 mb-0.5">🔍 Fármaco / Lote / Cliente / Pedido</label>
+                    <input type="text" id="trazSearchInput" oninput="renderTrazabilidadView()" placeholder="Ej: Denver, Tramadol, 005992..." class="w-full px-2.5 py-1.5 border border-indigo-300 rounded-lg text-xs bg-white font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div class="col-span-1 sm:col-span-2">
+                    <label class="block text-[10px] font-black uppercase text-indigo-950 mb-0.5">🔄 Tipo</label>
+                    <select id="trazTypeFilter" onchange="renderTrazabilidadView()" class="w-full px-2 py-1.5 border border-indigo-300 rounded-lg text-xs bg-white font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="ALL">Todos</option>
+                        <option value="IN">📥 Entradas</option>
+                        <option value="OUT">📤 Salidas</option>
+                    </select>
+                </div>
+                <div class="col-span-1 sm:col-span-2">
+                    <label class="block text-[10px] font-black uppercase text-indigo-950 mb-0.5">📅 Fecha</label>
+                    <input type="date" id="trazDateFilter" onchange="renderTrazabilidadView()" class="w-full px-2 py-1.5 border border-indigo-300 rounded-lg text-xs bg-white font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div class="col-span-2 sm:col-span-1 flex items-end">
+                    <button type="button" onclick="resetTrazabilidadFilters()" title="Limpiar filtros" class="w-full py-1.5 px-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-bold transition">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPIs de Balance de Trazabilidad -->
+            <div class="grid grid-cols-3 gap-2 mb-2.5">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 text-center sm:text-left sm:flex sm:items-center sm:justify-between">
+                    <div>
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase text-slate-500 block">Stock Actual</span>
+                        <span id="trazKpiCurrentStock" class="text-base sm:text-lg font-black text-slate-900">0</span>
+                    </div>
+                    <span class="hidden sm:inline text-lg">📦</span>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2 text-center sm:text-left sm:flex sm:items-center sm:justify-between">
+                    <div>
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase text-emerald-800 block">Ingresado</span>
+                        <span id="trazKpiTotalIn" class="text-base sm:text-lg font-black text-emerald-800">0</span>
+                    </div>
+                    <span class="hidden sm:inline text-lg">📥</span>
+                </div>
+                <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-2 text-center sm:text-left sm:flex sm:items-center sm:justify-between">
+                    <div>
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase text-rose-800 block">Despachado</span>
+                        <span id="trazKpiTotalOut" class="text-base sm:text-lg font-black text-rose-800">0</span>
+                    </div>
+                    <span class="hidden sm:inline text-lg">📤</span>
+                </div>
+            </div>
+
+            <!-- Existencias Actuales por Lote FEFO -->
+            <div class="mb-2.5 bg-slate-50 border border-slate-200 rounded-xl p-2">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-600">Lotes físicos activos (FEFO):</span>
+                    <span id="trazActiveLotsCount" class="text-[10px] font-bold text-slate-500">0 lotes</span>
+                </div>
+                <div id="trazActiveLotsContainer" class="flex flex-wrap gap-1 max-h-16 overflow-y-auto custom-scrollbar"></div>
+            </div>
+
+            <!-- Contenedor Scrollable: Tarjetas en Celular + Tabla en PC -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar border border-slate-200 rounded-xl bg-slate-50/40">
+                <!-- Vista Móvil (Tarjetas Apiladas Completas sin cortes) -->
+                <div id="trazabilidadMobileCards" class="md:hidden divide-y divide-slate-200 bg-white"></div>
+
+                <!-- Vista Escritorio (Tabla) -->
+                <table class="hidden md:table w-full text-left text-xs text-slate-700 divide-y divide-slate-200">
+                    <thead class="bg-slate-900 text-[10px] font-black uppercase tracking-wider text-white sticky top-0">
+                        <tr>
+                            <th class="py-2.5 px-3">Fecha / Hora</th>
+                            <th class="py-2.5 px-3">Tipo</th>
+                            <th class="py-2.5 px-3">Fármaco / Laboratorio</th>
+                            <th class="py-2.5 px-3">Lote / Vto</th>
+                            <th class="py-2.5 px-3 text-center">Cant.</th>
+                            <th class="py-2.5 px-3">Cód. Cliente</th>
+                            <th class="py-2.5 px-3">Farmacia Destino / Proveedor Origen</th>
+                            <th class="py-2.5 px-3">N° Pedido / Remito</th>
+                            <th class="py-2.5 px-3">Operador</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trazabilidadTbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100 mt-2.5 text-[11px] sm:text-xs">
+                <span id="trazabilidadFooterBadge" class="text-slate-500 font-medium">0 mov.</span>
+                <div class="flex items-center gap-1.5 ml-auto">
+                    <button type="button" onclick="copyTrazabilidadReport()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-bold transition">
+                        📋 Copiar
+                    </button>
+                    <button type="button" onclick="downloadTrazabilidadCSV()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-black transition shadow-sm">
+                        📥 Excel/CSV
+                    </button>
+                    <button type="button" onclick="closeTrazabilidadModal()" class="px-3 py-1.5 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800 transition">
+                        Cerrar
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Modal: Create / Edit Medication (Con Editor Multi-Lote) -->
-    <div id="medModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto custom-scrollbar">
+    <div id="medModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-4 sm:p-5 shadow-2xl border border-slate-200 max-h-[94vh] overflow-y-auto custom-scrollbar">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <h3 id="medModalTitle" class="text-sm font-bold text-slate-900">Nuevo Fármaco Psicotrópico</h3>
                 <button onclick="closeMedModal()" class="text-slate-400 hover:text-slate-600 p-1">
@@ -831,18 +1055,18 @@
                     </div>
 
                     <!-- SELECTOR SÍ / NO PARA FÁRMACO CONTROLADO -->
-                    <div class="sm:col-span-2 bg-slate-50 border-2 border-slate-200 rounded-xl p-3.5 transition" id="controlledSelectionBox">
+                    <div class="sm:col-span-2 bg-slate-50 border-2 border-slate-200 rounded-xl p-3 transition" id="controlledSelectionBox">
                         <label class="block font-black text-slate-900 text-xs mb-1">
                             📋 ¿Es Fármaco Controlado? (¿Lleva Planilla Especial?) *
                         </label>
                         <div class="grid grid-cols-2 gap-2 mt-2">
-                            <button type="button" id="btnControlledNo" onclick="setControlledChoice(false)" class="py-2 px-3 rounded-xl border-2 border-slate-300 bg-white font-bold text-xs text-slate-700 flex items-center justify-center gap-1.5 transition">
+                            <button type="button" id="btnControlledNo" onclick="setControlledChoice(false)" class="py-2 px-2.5 rounded-xl border-2 border-slate-300 bg-white font-bold text-xs text-slate-700 flex items-center justify-center gap-1.5 transition">
                                 <span class="w-3 h-3 rounded-full border-2 border-slate-400 inline-block" id="dotControlledNo"></span>
-                                <span>⚪ NO (Circuito Común)</span>
+                                <span>⚪ NO (Común)</span>
                             </button>
-                            <button type="button" id="btnControlledYes" onclick="setControlledChoice(true)" class="py-2 px-3 rounded-xl border-2 border-amber-500 bg-amber-100 font-black text-xs text-amber-950 flex items-center justify-center gap-1.5 transition">
+                            <button type="button" id="btnControlledYes" onclick="setControlledChoice(true)" class="py-2 px-2.5 rounded-xl border-2 border-amber-500 bg-amber-100 font-black text-xs text-amber-950 flex items-center justify-center gap-1.5 transition">
                                 <span class="w-3 h-3 rounded-full bg-amber-600 inline-block" id="dotControlledYes"></span>
-                                <span>🟡 SÍ (Control Especial)</span>
+                                <span>🟡 SÍ (Controlado)</span>
                             </button>
                         </div>
                         <input type="hidden" id="medIsControlled" value="false">
@@ -918,8 +1142,8 @@
     </div>
 
     <!-- Modal: Manage Labs -->
-    <div id="manageLabsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200">
+    <div id="manageLabsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl border border-slate-200">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                 <h3 class="text-sm font-bold text-slate-900">Laboratorios Oficiales (RalPharma)</h3>
                 <button onclick="closeManageLabsModal()" class="text-slate-400 hover:text-slate-600 p-1">
@@ -952,19 +1176,19 @@
             </div>
 
             <div class="p-3 border-b border-slate-200 bg-slate-50 flex items-center gap-2">
-                <input type="text" id="auditSearchInput" oninput="renderAuditLogs()" placeholder="Buscar por cliente, pedido, droga, lote o remito..." class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                <button onclick="confirmResetAuditLogs()" title="Poner a cero historial de pruebas para iniciar formalmente" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-xs font-bold transition flex items-center gap-1">
-                    <span>🗑️ Poner a Cero</span>
+                <input type="text" id="auditSearchInput" oninput="renderAuditLogs()" placeholder="Buscar cliente, pedido, droga, lote..." class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <button onclick="confirmResetAuditLogs()" title="Poner a cero historial de pruebas para iniciar formalmente" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-xs font-bold transition flex items-center gap-1 whitespace-nowrap">
+                    <span>🗑️ Cero</span>
                 </button>
             </div>
 
-            <div id="auditLogContainer" class="flex-1 overflow-y-auto p-4 space-y-2.5 custom-scrollbar"></div>
+            <div id="auditLogContainer" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 custom-scrollbar"></div>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold z-50 flex items-center gap-2 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
-        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <div id="toast" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold z-50 flex items-center justify-center sm:justify-start gap-2 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
         <span id="toastMsg">Mensaje</span>
     </div>
 
@@ -1054,7 +1278,6 @@
         ];
 
         const DEFAULT_CLIENTS = [];
-
         const DEFAULT_LABS = ["Vannier", "Biotenk", "Denver", "Rospaw", "Duncan", "Klonal", "Savant"];
 
         const CONTROLLED_KEYWORDS = [
@@ -1088,7 +1311,7 @@
         }
 
         // ==========================================
-        // MOTOR MULTI-LOTE FEFO (NORMALIZACIÓN Y SINCRONIZACIÓN)
+        // MOTOR MULTI-LOTE FEFO
         // ==========================================
         function normalizeMedBatches(med) {
             if (!Array.isArray(med.batches) || med.batches.length === 0) {
@@ -1173,6 +1396,7 @@
         let selectedLabFilter = 'ALL';
         let currentOperator = localStorage.getItem('generia_operator') || 'Jony';
         let lastRalphSyncDate = localStorage.getItem(STORAGE_KEY_RALPH_SYNC) || '';
+        let lastQuickQueryResults = [];
 
         let appHtml5QrCode = null;
         let isAppScannerActive = false;
@@ -1693,11 +1917,11 @@
                         </div>
 
                         <div class="pt-2 border-t ${isCtrl ? 'border-amber-200' : 'border-slate-100'} grid grid-cols-2 gap-2">
-                            <button onclick="openTxModal('${med.id}', 'IN')" class="flex items-center justify-center gap-1 py-1.5 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs rounded-lg border border-emerald-200 transition">
+                            <button onclick="openTxModal('${med.id}', 'IN')" class="flex items-center justify-center gap-1 py-2 px-2 bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-800 font-bold text-xs rounded-lg border border-emerald-200 transition">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                                 <span>Ingreso</span>
                             </button>
-                            <button onclick="openTxModal('${med.id}', 'OUT')" class="flex items-center justify-center gap-1 py-1.5 px-2 ${isCtrl ? 'bg-amber-400 hover:bg-amber-500 text-slate-950 border-amber-500 font-black' : 'bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-200 font-bold'} text-xs rounded-lg border transition">
+                            <button onclick="openTxModal('${med.id}', 'OUT')" class="flex items-center justify-center gap-1 py-2 px-2 ${isCtrl ? 'bg-amber-400 hover:bg-amber-500 text-slate-950 border-amber-500 font-black' : 'bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-200 font-bold'} text-xs rounded-lg border transition">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
                                 <span>Egreso</span>
                             </button>
@@ -1734,7 +1958,237 @@
         }
 
         // ==========================================
-        // MESA DE ENTRADA: INGRESO POR REMITO (MULTI-LOTE)
+        // CONSULTA RÁPIDA DE STOCK (PARA CALIDAD)
+        // ==========================================
+        function openQuickStockQueryModal() {
+            document.getElementById('quickStockQueryModal').classList.remove('hidden');
+            processQuickStockQuery();
+            setTimeout(() => document.getElementById('quickStockInputList')?.focus(), 100);
+        }
+
+        function closeQuickStockQueryModal() {
+            document.getElementById('quickStockQueryModal').classList.add('hidden');
+        }
+
+        function clearQuickStockQuery() {
+            const ta = document.getElementById('quickStockInputList');
+            if (ta) ta.value = '';
+            processQuickStockQuery();
+        }
+
+        function normalizeQueryTokens(rawLine) {
+            let cleaned = (rawLine || '')
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/^[-•*\d.)\s]+/, '')
+                .replace(/,/g, '.')
+                .replace(/\bvaniier\b/g, 'vannier')
+                .replace(/\bdenver\s*farma\b/g, 'denver')
+                .replace(/\brospaw\b/g, 'rospaw')
+                .replace(/\bbiotenk\b/g, 'biotenk')
+                .replace(/\bduncan\b/g, 'duncan')
+                .replace(/\bklonal\b/g, 'klonal')
+                .replace(/\bsavant\b/g, 'savant');
+
+            let wantedPres = null;
+            if (/\(hosp\)|\bhosp\b|\bhospitalario\b|\bblister\b|\bblt\b/.test(cleaned)) {
+                wantedPres = 'Blisters sueltos';
+            } else if (/\(est\)|\best\b|\bestuchad[oa]s?\b|\bcajas?\b/.test(cleaned)) {
+                wantedPres = 'Cajas estuchadas';
+            } else if (/\bampollas?\b|\binyectable\b/.test(cleaned)) {
+                wantedPres = 'Ampollas';
+            }
+
+            const stopWords = new Set(['x', 'comp', 'comprimidos', 'mg', 'ml', 'hosp', 'est', 'farma', 'lab', 'laboratorio', 'de', 'del', 'con', 'en']);
+            const rawTokens = cleaned
+                .replace(/(\d+(?:\.\d+)?)\s*(mg|ml)\b/g, '$1')
+                .replace(/\bx\s*(\d+)\b/g, '$1')
+                .replace(/[^a-z0-9.]+/g, ' ')
+                .trim()
+                .split(/\s+/)
+                .filter(t => t && !stopWords.has(t));
+
+            return { rawTokens, wantedPres };
+        }
+
+        function matchMedForQueryLine(rawLine) {
+            const { rawTokens, wantedPres } = normalizeQueryTokens(rawLine);
+            if (rawTokens.length === 0) return [];
+
+            const scored = medications.map(med => {
+                normalizeMedBatches(med);
+                const medSearchBlob = `${med.name} ${med.drug} ${med.lab} ${med.presentation || ''}`
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/,/g, '.')
+                    .replace(/(\d+(?:\.\d+)?)\s*(mg|ml)\b/g, '$1')
+                    .replace(/\bx\s*(\d+)\b/g, '$1');
+
+                let matchedCount = 0;
+                rawTokens.forEach(tok => {
+                    const re = new RegExp(`(^|[^a-z0-9.])${tok.replace('.', '\\.')}([^a-z0-9.]|$)`);
+                    if (re.test(medSearchBlob) || (tok.length >= 4 && medSearchBlob.includes(tok))) {
+                        matchedCount++;
+                    }
+                });
+
+                let score = matchedCount / rawTokens.length;
+                if (wantedPres && med.presentation === wantedPres) score += 0.25;
+                if (wantedPres && med.presentation !== wantedPres) score -= 0.15;
+
+                return { med, score, matchedCount };
+            });
+
+            return scored
+                .filter(s => s.matchedCount >= Math.max(1, Math.ceil(rawTokens.length * 0.55)) && s.score >= 0.55)
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 2)
+                .map(s => s.med);
+        }
+
+        function processQuickStockQuery() {
+            const rawText = document.getElementById('quickStockInputList')?.value || '';
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const container = document.getElementById('quickStockMatchesContainer');
+            const reportBox = document.getElementById('quickStockReportBox');
+            const outputTa = document.getElementById('quickStockFormattedOutput');
+            const summaryBadge = document.getElementById('quickStockSummaryBadge');
+
+            lastQuickQueryResults = [];
+
+            if (lines.length === 0) {
+                container.innerHTML = '';
+                reportBox.classList.add('hidden');
+                return;
+            }
+
+            const nowStr = new Date().toLocaleString('es-AR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            let reportText = `📋 *INFORME DE EXISTENCIAS FÍSICAS — DROGUERÍA GENERIA*\n`;
+            reportText += `📅 Fecha/Hora: ${nowStr} | Resp.: ${currentOperator}\n`;
+            reportText += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+            container.innerHTML = lines.map((line, idx) => {
+                const cleanLine = line.replace(/^[-•*\s]+/, '').trim();
+                const matches = matchMedForQueryLine(cleanLine);
+
+                if (matches.length === 0) {
+                    lastQuickQueryResults.push({ query: cleanLine, found: false, med: null });
+                    reportText += `${idx + 1}. *${cleanLine}*\n`;
+                    reportText += `   ⚠️ Sin coincidencia exacta en inventario (verificar presentación/alta)\n\n`;
+
+                    return `
+                        <div class="p-2.5 rounded-xl border border-amber-300 bg-amber-50/70 flex items-center justify-between gap-2 text-xs">
+                            <div>
+                                <span class="text-[10px] font-bold text-amber-800 uppercase block">Consulta #${idx + 1}: ${cleanLine}</span>
+                                <span class="text-amber-950 font-semibold">⚠️ No se encontró coincidencia exacta en la base</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const primaryMed = matches[0];
+                lastQuickQueryResults.push({ query: cleanLine, found: true, med: primaryMed });
+
+                const activeBatches = primaryMed.batches.filter(b => b.qty > 0);
+                const batchesDetailText = activeBatches.length > 0
+                    ? activeBatches.map(b => `Lote ${b.batch} (Vto: ${b.expiry || 'S/F'}): ${b.qty} ${primaryMed.unit}`).join(' | ')
+                    : `Sin stock físico disponible (0 ${primaryMed.unit})`;
+
+                reportText += `${idx + 1}. *${primaryMed.name}* (${primaryMed.lab} — ${primaryMed.presentation})\n`;
+                reportText += `   • Stock Físico Total: *${primaryMed.stock} ${primaryMed.unit}*\n`;
+                if (activeBatches.length > 0) {
+                    activeBatches.forEach(b => {
+                        reportText += `   • Lote: *${b.batch}* | Vto: *${b.expiry || 'S/F'}* ➔ *${b.qty} ${primaryMed.unit}*\n`;
+                    });
+                } else {
+                    reportText += `   • Estado: *Sin existencias (0 ${primaryMed.unit})*\n`;
+                }
+                reportText += `   • Ubicación: ${primaryMed.location}\n\n`;
+
+                return `
+                    <div class="p-2.5 rounded-xl border border-emerald-200 bg-white shadow-2xs space-y-1 text-xs">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] text-slate-400 block">Pedido: "${cleanLine}"</span>
+                                <p class="font-black text-slate-900">${primaryMed.name} <span class="font-semibold text-slate-600">(${primaryMed.lab})</span></p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg font-black text-xs shrink-0 ${primaryMed.stock > 0 ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300'}">
+                                ${primaryMed.stock} ${primaryMed.unit}
+                            </span>
+                        </div>
+                        <p class="text-[11px] font-mono text-slate-700 bg-slate-50 px-2 py-1 rounded border border-slate-200">${batchesDetailText}</p>
+                    </div>
+                `;
+            }).join('');
+
+            reportText += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            reportText += `_Emitido desde Control de Stock Depósito Psicotrópicos_`;
+
+            outputTa.value = reportText;
+            summaryBadge.innerText = `${lines.length} ítem(s) consultados`;
+            reportBox.classList.remove('hidden');
+        }
+
+        function copyQuickStockReport() {
+            const ta = document.getElementById('quickStockFormattedOutput');
+            if (!ta || !ta.value) {
+                showToast("Pegá primero la lista de productos a consultar");
+                return;
+            }
+            ta.select();
+            document.execCommand('copy');
+            showToast("📋 Certificado de stock copiado listo para enviar");
+        }
+
+        function shareQuickStockWhatsApp() {
+            const ta = document.getElementById('quickStockFormattedOutput');
+            if (!ta || !ta.value) {
+                showToast("Pegá primero la lista de productos a consultar");
+                return;
+            }
+            window.open(`https://wa.me/?text=${encodeURIComponent(ta.value)}`, '_blank');
+        }
+
+        function downloadQuickStockCSV() {
+            if (lastQuickQueryResults.length === 0) {
+                showToast("Pegá primero la lista de productos a consultar");
+                return;
+            }
+            let csv = "\uFEFF";
+            csv += `DROGUERIA GENERIA - CERTIFICADO DE EXISTENCIAS FISICAS\n`;
+            csv += `Fecha:;${new Date().toLocaleString('es-AR')};Responsable:;${currentOperator}\n\n`;
+            csv += "Consulta_Solicitada;Farmaco_Inventario;Laboratorio;Presentacion;Stock_Total;Unidad;Detalle_Lotes_FEFO;Ubicacion\n";
+
+            lastQuickQueryResults.forEach(item => {
+                if (!item.found || !item.med) {
+                    csv += `"${item.query}";"NO ENCONTRADO";"";"";0;"";"";""\n`;
+                } else {
+                    const m = item.med;
+                    const lotesStr = m.batches.filter(b => b.qty > 0).map(b => `${b.batch} (Vto:${b.expiry || 'S/F'}): ${b.qty}`).join(' | ') || 'Sin stock';
+                    csv += `"${item.query}";"${m.name}";"${m.lab}";"${m.presentation}";${m.stock};"${m.unit}";"${lotesStr}";"${m.location}"\n`;
+                }
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Consulta_Stock_Generia_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            showToast("📥 Excel/CSV de existencias descargado");
+        }
+
+        // ==========================================
+        // MESA DE ENTRADA: INGRESO POR REMITO
         // ==========================================
         function openBatchInflowModal() {
             document.getElementById('batchRemitoNum').value = '';
@@ -1855,11 +2309,11 @@
                         <div class="flex flex-wrap items-center justify-between gap-1 mb-0.5">
                             <label class="block text-[10px] font-bold text-slate-500 uppercase">Fármaco Recibido *</label>
                             <div class="flex items-center gap-1">
-                                <span id="badgeCtrl-${rowId}" class="hidden text-[10px] bg-amber-300 text-amber-950 border border-amber-500 font-black px-1.5 py-0.2 rounded">🟡 CONTROLADO (Planilla)</span>
-                                <span id="badgeNew-${rowId}" class="hidden text-[10px] bg-emerald-100 text-emerald-800 font-black px-1.5 py-0.2 rounded">✨ NUEVO FÁRMACO</span>
+                                <span id="badgeCtrl-${rowId}" class="hidden text-[10px] bg-amber-300 text-amber-950 border border-amber-500 font-black px-1.5 py-0.2 rounded">🟡 CONTROLADO</span>
+                                <span id="badgeNew-${rowId}" class="hidden text-[10px] bg-emerald-100 text-emerald-800 font-black px-1.5 py-0.2 rounded">✨ NUEVO</span>
                             </div>
                         </div>
-                        <input list="batchMedsDataList" oninput="checkBatchRowMedName(this, '${rowId}')" placeholder="Escribí o seleccioná (ej: Tramadol, Clonazepam...)" class="batch-med-name w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <input list="batchMedsDataList" oninput="checkBatchRowMedName(this, '${rowId}')" placeholder="Escribí o seleccioná (ej: Tramadol...)" class="batch-med-name w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                     </div>
                     <button type="button" onclick="removeBatchInflowRow('${rowId}')" title="Quitar renglón" class="text-slate-400 hover:text-rose-600 p-1 mt-3">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
@@ -1870,14 +2324,14 @@
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 uppercase">Presentación</label>
                         <select class="batch-pres w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
-                            <option value="Blisters sueltos">Blister (Hospitalario)</option>
-                            <option value="Cajas estuchadas">Caja (Estuchado)</option>
+                            <option value="Blisters sueltos">Blister (Hosp.)</option>
+                            <option value="Cajas estuchadas">Caja (Estuch.)</option>
                             <option value="Ampollas">Ampollas</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 uppercase">Cantidad</label>
-                        <input type="number" min="1" required placeholder="0" class="batch-qty w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-black">
+                        <input type="number" min="1" inputmode="numeric" required placeholder="0" class="batch-qty w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-black">
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 uppercase">Lote Proveedor</label>
@@ -2061,7 +2515,7 @@
             saveLogs();
             closeBatchInflowModal();
             renderApp();
-            showToast(`✅ Remito ${remito} asentado: +${totalUnitsAdded} unidades incorporadas`);
+            showToast(`✅ Remito ${remito} asentado: +${totalUnitsAdded} unidades`);
         }
 
         // ==========================================
@@ -2083,16 +2537,16 @@
 
             const diagBanner = document.getElementById('traceDiagnosisBanner');
             if (diff > 0) {
-                diagBanner.className = "p-3 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-950 text-xs mb-3 leading-snug";
+                diagBanner.className = "p-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-950 text-xs mb-3 leading-snug";
                 diagBanner.innerHTML = `
-                    <p class="font-black">Análisis de Discrepancia: Excedente de ${diff} ${med.unit} en Inventario Web respecto a ERP RalPharma.</p>
-                    <p class="text-[11px] mt-1">Causal probable: <b>Facturación/egreso emitido en RalPharma sin el correspondiente asiento de baja en el registro físico web</b>, o duplicación en ingreso de remito. Audite las salidas recientes a continuación.</p>
+                    <p class="font-black">Excedente de ${diff} ${med.unit} en Inventario Web respecto a RalPharma.</p>
+                    <p class="text-[11px] mt-1">Causal probable: <b>Facturación/egreso emitido en RalPharma sin asiento de baja en la web</b>, o duplicación en remito.</p>
                 `;
             } else {
-                diagBanner.className = "p-3 rounded-xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-xs mb-3 leading-snug";
+                diagBanner.className = "p-2.5 rounded-xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-xs mb-3 leading-snug";
                 diagBanner.innerHTML = `
-                    <p class="font-black">Análisis de Discrepancia: Faltante de ${Math.abs(diff)} ${med.unit} en Inventario Web respecto a ERP RalPharma.</p>
-                    <p class="text-[11px] mt-1">Causal probable: <b>Recepción de mercadería asentada en RalPharma pendiente de carga en el sistema web</b>, o doble imputación de egreso. Audite las entradas recientes a continuación.</p>
+                    <p class="font-black">Faltante de ${Math.abs(diff)} ${med.unit} en Inventario Web respecto a RalPharma.</p>
+                    <p class="text-[11px] mt-1">Causal probable: <b>Recepción asentada en RalPharma pendiente de carga en la web</b>, o doble baja.</p>
                 `;
             }
 
@@ -2108,24 +2562,24 @@
 
             const logsContainer = document.getElementById('traceLogsList');
             if (medLogs.length === 0) {
-                logsContainer.innerHTML = `<p class="text-slate-400 italic text-center py-4">No hay movimientos registrados para este producto en el historial.</p>`;
+                logsContainer.innerHTML = `<p class="text-slate-400 italic text-center py-4">No hay movimientos registrados para este producto.</p>`;
             } else {
                 logsContainer.innerHTML = medLogs.slice(0, 20).map(l => {
                     const isEntry = l.type === 'IN';
                     return `
-                        <div class="flex items-center justify-between p-2 bg-white border border-slate-200 rounded-lg">
-                            <div class="space-y-0.5">
-                                <div class="flex items-center gap-1.5">
+                        <div class="flex items-center justify-between p-2 bg-white border border-slate-200 rounded-lg gap-2">
+                            <div class="space-y-0.5 min-w-0">
+                                <div class="flex flex-wrap items-center gap-1">
                                     <span class="text-[9px] font-black px-1.5 py-0.2 rounded ${isEntry ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
                                         ${isEntry ? `+${l.qty}` : `-${l.qty}`} ${l.unit || ''}
                                     </span>
                                     <span class="font-bold text-slate-800">Doc: ${l.docRef || 'S/N'}</span>
-                                    ${l.batchUsed ? `<span class="text-[10px] font-mono text-slate-500">[Lote: ${l.batchUsed}]</span>` : ''}
+                                    ${l.batchUsed ? `<span class="text-[10px] font-mono text-slate-500">[${l.batchUsed}]</span>` : ''}
                                 </div>
-                                <p class="text-[10px] text-slate-500">${l.clientName || l.notes || ''} • Saldo: ${l.balanceBefore} ➔ <b>${l.balanceAfter}</b></p>
+                                <p class="text-[10px] text-slate-500 truncate">${l.clientName || l.notes || ''} • Saldo: ${l.balanceBefore} ➔ <b>${l.balanceAfter}</b></p>
                             </div>
                             <div class="text-right shrink-0">
-                                <span class="text-[10px] text-slate-400 block">${l.timestamp}</span>
+                                <span class="text-[9px] text-slate-400 block">${l.timestamp}</span>
                                 <span class="text-[10px] font-bold text-indigo-600">👤 ${l.operator || 'Jony'}</span>
                             </div>
                         </div>
@@ -2195,7 +2649,7 @@
             saveLogs();
             closeRalphTraceModal();
             renderApp();
-            showToast(`✅ Stock igualado a RalPharma (${med.stock} ${med.unit}) y asentado en Actas`);
+            showToast(`✅ Stock igualado a RalPharma (${med.stock} ${med.unit})`);
         }
 
         function syncRalphToWebStock() {
@@ -2270,75 +2724,272 @@
         }
 
         // ==========================================
-        // PLANILLA DE CONTROL ESPECIAL
+        // TRAZABILIDAD INTEGRAL (CONTROL DE CALIDAD)
         // ==========================================
-        function openControlledPlanillaModal() {
-            renderControlledPlanillaTable();
-            document.getElementById('controlledPlanillaModal').classList.remove('hidden');
+        function openTrazabilidadModal() {
+            populateTrazabilidadLabOptions();
+            renderTrazabilidadView();
+            document.getElementById('trazabilidadModal').classList.remove('hidden');
         }
 
-        function closeControlledPlanillaModal() {
-            document.getElementById('controlledPlanillaModal').classList.add('hidden');
+        function closeTrazabilidadModal() {
+            document.getElementById('trazabilidadModal').classList.add('hidden');
         }
 
-        function getStrictControlledLogs() {
-            return logs.filter(l => isControlledLogEntry(l));
+        function populateTrazabilidadLabOptions() {
+            const select = document.getElementById('trazLabFilter');
+            if (!select) return;
+            const currentVal = select.value || 'ALL';
+            const labSet = new Set(laboratories);
+            medications.forEach(m => { if (m.lab) labSet.add(m.lab); });
+            const sortedLabs = Array.from(labSet).sort((a, b) => a.localeCompare(b));
+            select.innerHTML = `<option value="ALL">Todos los laboratorios (${sortedLabs.length})</option>` +
+                sortedLabs.map(l => `<option value="${l}">${l}</option>`).join('');
+            if (sortedLabs.includes(currentVal)) select.value = currentVal;
         }
 
-        function renderControlledPlanillaTable() {
-            const tbody = document.getElementById('controlledPlanillaTbody');
-            const totalBadge = document.getElementById('controlledPlanillaTotalBadge');
-            const search = (document.getElementById('controlledPlanillaSearch')?.value || '').toLowerCase().trim();
+        function resetTrazabilidadFilters() {
+            const labSel = document.getElementById('trazLabFilter');
+            const searchInp = document.getElementById('trazSearchInput');
+            const typeSel = document.getElementById('trazTypeFilter');
+            const dateInp = document.getElementById('trazDateFilter');
+            if (labSel) labSel.value = 'ALL';
+            if (searchInp) searchInp.value = '';
+            if (typeSel) typeSel.value = 'ALL';
+            if (dateInp) dateInp.value = '';
+            renderTrazabilidadView();
+        }
 
-            const controlledLogs = getStrictControlledLogs().filter(l => {
-                if (!search) return true;
-                return (l.medName && l.medName.toLowerCase().includes(search)) ||
-                       (l.clientName && l.clientName.toLowerCase().includes(search)) ||
-                       (l.clientCode && l.clientCode.toLowerCase().includes(search)) ||
-                       (l.docRef && l.docRef.toLowerCase().includes(search)) ||
-                       (l.notes && l.notes.toLowerCase().includes(search));
+        function getFilteredTrazabilidadData() {
+            const labFilter = document.getElementById('trazLabFilter')?.value || 'ALL';
+            const search = (document.getElementById('trazSearchInput')?.value || '').toLowerCase().trim();
+            const typeFilter = document.getElementById('trazTypeFilter')?.value || 'ALL';
+            const dateFilter = document.getElementById('trazDateFilter')?.value || '';
+
+            const matchingMeds = medications.filter(med => {
+                normalizeMedBatches(med);
+                if (labFilter !== 'ALL' && med.lab !== labFilter) return false;
+                if (search) {
+                    const batchMatch = med.batches.some(b => b.batch.toLowerCase().includes(search));
+                    const medMatch = med.name.toLowerCase().includes(search) ||
+                                     med.drug.toLowerCase().includes(search) ||
+                                     med.lab.toLowerCase().includes(search) ||
+                                     batchMatch;
+                    if (!medMatch) return false;
+                }
+                return true;
             });
 
-            totalBadge.innerText = `Mostrando ${controlledLogs.length} egresos oficiales de controlados`;
+            const filteredLogs = logs.filter(l => {
+                if (typeFilter !== 'ALL' && l.type !== typeFilter) return false;
+                if (dateFilter && !matchesLogDateFilter(l.timestamp, dateFilter)) return false;
 
-            if (controlledLogs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="text-center py-6 text-slate-400 italic">No hay salidas de fármacos controlados registradas aún (solo aparecen egresos de productos con recuadro amarillo).</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = controlledLogs.map(l => {
-                let lote = l.batchUsed || 'S/L';
-                if (lote === 'S/L' && l.notes && l.notes.includes('Lote:')) {
-                    lote = l.notes.split('Lote:')[1]?.trim() || 'S/L';
+                const linkedMed = l.medId ? medications.find(m => m.id === l.medId) : null;
+                if (labFilter !== 'ALL') {
+                    const medLab = linkedMed ? linkedMed.lab : '';
+                    const nameContainsLab = l.medName && l.medName.toLowerCase().includes(`(${labFilter.toLowerCase()})`);
+                    if (medLab !== labFilter && !nameContainsLab) return false;
                 }
 
-                return `
-                    <tr class="hover:bg-amber-50/60 transition">
-                        <td class="py-2.5 px-3 text-[11px] text-slate-500 whitespace-nowrap">${l.timestamp}</td>
-                        <td class="py-2.5 px-3 font-mono font-bold text-amber-950">${l.clientCode || '-'}</td>
-                        <td class="py-2.5 px-3 font-semibold text-slate-800">${l.clientName || 'Venta Mostrador'}</td>
-                        <td class="py-2.5 px-3 font-bold text-slate-900"><span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>${l.medName}</td>
-                        <td class="py-2.5 px-3 text-center font-black text-rose-700 bg-rose-50/50">${l.qty} ${l.unit || ''}</td>
-                        <td class="py-2.5 px-3 font-mono font-semibold text-slate-700">${lote}</td>
-                        <td class="py-2.5 px-3 font-bold text-slate-700">${l.docRef || '-'}</td>
-                        <td class="py-2.5 px-3 text-[11px] text-slate-600">👤 ${l.operator || 'Jony'}</td>
-                    </tr>
-                `;
-            }).join('');
+                if (search) {
+                    const matchTxt = (l.medName && l.medName.toLowerCase().includes(search)) ||
+                                     (l.batchUsed && l.batchUsed.toLowerCase().includes(search)) ||
+                                     (l.clientName && l.clientName.toLowerCase().includes(search)) ||
+                                     (l.clientCode && l.clientCode.toLowerCase().includes(search)) ||
+                                     (l.docRef && l.docRef.toLowerCase().includes(search)) ||
+                                     (l.notes && l.notes.toLowerCase().includes(search));
+                    if (!matchTxt) return false;
+                }
+
+                return true;
+            });
+
+            return { matchingMeds, filteredLogs, labFilter, search, typeFilter, dateFilter };
         }
 
-        function copyControlledPlanillaText() {
-            const controlledLogs = getStrictControlledLogs();
-            if (controlledLogs.length === 0) {
-                showToast("No hay egresos de controlados para copiar");
+        function resolveTrazLogDetails(l) {
+            const isIn = l.type === 'IN';
+            const linkedMed = l.medId ? medications.find(m => m.id === l.medId) : null;
+            let lote = l.batchUsed || 'S/L';
+            if (lote === 'S/L' && l.notes && l.notes.includes('Lote:')) {
+                lote = l.notes.split('Lote:')[1]?.trim() || 'S/L';
+            }
+
+            let batchExpiry = '';
+            if (linkedMed && Array.isArray(linkedMed.batches)) {
+                const bObj = linkedMed.batches.find(b => b.batch.toLowerCase() === lote.toLowerCase());
+                if (bObj && bObj.expiry) batchExpiry = bObj.expiry;
+            }
+            if (!batchExpiry && l.notes && l.notes.includes('Vto:')) {
+                const mVto = l.notes.match(/Vto:\s*([0-9]{4}-[0-9]{2})/);
+                if (mVto) batchExpiry = mVto[1];
+            }
+
+            let resolvedCode = (l.clientCode || '').trim();
+            let resolvedName = (l.clientName || '').trim();
+            if (!isIn && !resolvedCode && resolvedName) {
+                const splitMatch = resolvedName.match(/^(\d+)\s*[-–]\s*(.+)$/);
+                if (splitMatch) {
+                    resolvedCode = splitMatch[1].trim();
+                    resolvedName = splitMatch[2].trim();
+                } else if (/^\d+$/.test(resolvedName)) {
+                    resolvedCode = resolvedName;
+                    const foundClient = clients.find(c => c.code === resolvedCode);
+                    resolvedName = foundClient ? foundClient.name : 'Cliente RalPharma';
+                }
+            }
+            if (!isIn && resolvedCode && (!resolvedName || resolvedName === resolvedCode)) {
+                const foundClient = clients.find(c => c.code === resolvedCode);
+                if (foundClient) resolvedName = foundClient.name;
+            }
+
+            return { isIn, lote, batchExpiry, resolvedCode, resolvedName };
+        }
+
+        function renderTrazabilidadView() {
+            const { matchingMeds, filteredLogs } = getFilteredTrazabilidadData();
+
+            const currentStockSum = matchingMeds.reduce((acc, m) => acc + (parseInt(m.stock) || 0), 0);
+            const totalInSum = filteredLogs.filter(l => l.type === 'IN').reduce((acc, l) => acc + (parseInt(l.qty) || 0), 0);
+            const totalOutSum = filteredLogs.filter(l => l.type === 'OUT').reduce((acc, l) => acc + (parseInt(l.qty) || 0), 0);
+
+            document.getElementById('trazKpiCurrentStock').innerText = currentStockSum.toLocaleString('es-AR');
+            document.getElementById('trazKpiTotalIn').innerText = `+${totalInSum.toLocaleString('es-AR')}`;
+            document.getElementById('trazKpiTotalOut').innerText = `-${totalOutSum.toLocaleString('es-AR')}`;
+
+            const lotsContainer = document.getElementById('trazActiveLotsContainer');
+            const lotsCountBadge = document.getElementById('trazActiveLotsCount');
+            const activeLots = [];
+            matchingMeds.forEach(m => {
+                m.batches.forEach(b => {
+                    if (b.qty > 0) activeLots.push({ med: m, batch: b });
+                });
+            });
+
+            lotsCountBadge.innerText = `${activeLots.length} lotes`;
+            if (activeLots.length === 0) {
+                lotsContainer.innerHTML = `<span class="text-[11px] text-slate-400 italic">Sin lotes con saldo físico para este filtro.</span>`;
+            } else {
+                lotsContainer.innerHTML = activeLots.map(item => `
+                    <span class="text-[10px] sm:text-[11px] bg-white border border-slate-300 px-2 py-0.5 rounded-md text-slate-800 font-medium">
+                        <b>${item.med.name}</b> • Lote: <span class="font-mono font-bold text-indigo-800">${item.batch.batch}</span> • <b>${item.batch.qty} ${item.med.unit}</b>
+                    </span>
+                `).join('');
+            }
+
+            const tbody = document.getElementById('trazabilidadTbody');
+            const mobileCards = document.getElementById('trazabilidadMobileCards');
+            const footerBadge = document.getElementById('trazabilidadFooterBadge');
+            footerBadge.innerText = `${filteredLogs.length} mov. auditados`;
+
+            if (filteredLogs.length === 0) {
+                if (tbody) tbody.innerHTML = `<tr><td colspan="9" class="text-center py-6 text-slate-400 italic">No se encontraron movimientos registrados con estos criterios.</td></tr>`;
+                if (mobileCards) mobileCards.innerHTML = `<p class="text-center py-8 text-xs text-slate-400 italic">No se encontraron movimientos registrados con estos criterios.</p>`;
                 return;
             }
 
-            let text = "FECHA\tN° CLIENTE\tFARMACIA\tFARMACO\tCANTIDAD\tLOTE\tPEDIDO\tOPERADOR\n";
-            controlledLogs.forEach(l => {
-                let lote = l.batchUsed || 'S/L';
-                if (lote === 'S/L' && l.notes && l.notes.includes('Lote:')) lote = l.notes.split('Lote:')[1]?.trim();
-                text += `${l.timestamp}\t${l.clientCode || ''}\t${l.clientName || ''}\t${l.medName}\t${l.qty}\t${lote}\t${l.docRef}\t${l.operator}\n`;
+            if (mobileCards) {
+                mobileCards.innerHTML = filteredLogs.map(l => {
+                    const { isIn, lote, batchExpiry, resolvedCode, resolvedName } = resolveTrazLogDetails(l);
+                    const destBlock = isIn
+                        ? `<div class="bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs text-emerald-950 font-semibold">
+                               🏭 ${resolvedName || 'Recepción Proveedor'}
+                           </div>`
+                        : `<div class="bg-indigo-50/70 border border-indigo-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+                               <div class="min-w-0">
+                                   <span class="text-[9px] font-black uppercase text-indigo-700 block">Destino Farmacia / Cliente</span>
+                                   <span class="text-xs font-bold text-slate-900 block truncate">🏥 ${resolvedName || 'Sin cliente asignado'}</span>
+                               </div>
+                               ${resolvedCode ? `<span class="font-mono font-black text-xs text-indigo-950 bg-white px-2 py-0.5 rounded border border-indigo-300 shrink-0">${resolvedCode}</span>` : ''}
+                           </div>`;
+
+                    return `
+                        <div class="p-3 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isIn ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                        ${isIn ? '📥 ENTRADA' : '📤 SALIDA'}
+                                    </span>
+                                    <span class="text-[11px] text-slate-500">${l.timestamp}</span>
+                                </div>
+                                <span class="text-sm font-black ${isIn ? 'text-emerald-700' : 'text-rose-700'}">
+                                    ${isIn ? `+${l.qty}` : `-${l.qty}`} ${l.unit || ''}
+                                </span>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-black text-slate-900 leading-snug">${l.medName}</p>
+                                <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-slate-600">
+                                    <span class="font-mono font-bold bg-slate-100 text-indigo-950 px-1.5 py-0.2 rounded border border-slate-200">Lote: ${lote}</span>
+                                    ${batchExpiry ? `<span>Vto: <b>${batchExpiry}</b></span>` : ''}
+                                    <span>Doc: <b class="font-mono text-slate-800">${l.docRef || '-'}</b></span>
+                                    <span class="ml-auto font-bold text-indigo-700">👤 ${l.operator || 'Jony'}</span>
+                                </div>
+                            </div>
+
+                            ${destBlock}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (tbody) {
+                tbody.innerHTML = filteredLogs.map(l => {
+                    const { isIn, lote, batchExpiry, resolvedCode, resolvedName } = resolveTrazLogDetails(l);
+
+                    const entityDisplay = isIn
+                        ? `<span class="text-emerald-900 font-semibold">🏭 ${resolvedName || 'Recepción Proveedor'}</span>`
+                        : `<span class="text-slate-900 font-bold">🏥 ${resolvedName || '<span class="text-slate-400 italic font-normal">Sin cliente asignado</span>'}</span>`;
+
+                    const codeBadge = isIn
+                        ? `<span class="text-[10px] font-semibold text-slate-400">PROV</span>`
+                        : (resolvedCode
+                            ? `<span class="font-mono font-black text-xs text-indigo-950 bg-indigo-100 px-2 py-0.5 rounded border border-indigo-300">${resolvedCode}</span>`
+                            : `<span class="text-[10px] text-slate-400">-</span>`);
+
+                    return `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="py-2.5 px-3 text-[11px] text-slate-500 whitespace-nowrap">${l.timestamp}</td>
+                            <td class="py-2.5 px-3 whitespace-nowrap">
+                                <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full ${isIn ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                    ${isIn ? '📥 ENTRADA' : '📤 SALIDA'}
+                                </span>
+                            </td>
+                            <td class="py-2.5 px-3 font-bold text-slate-900">${l.medName}</td>
+                            <td class="py-2.5 px-3 whitespace-nowrap">
+                                <span class="font-mono font-bold text-indigo-950 block">${lote}</span>
+                                ${batchExpiry ? `<span class="text-[10px] text-slate-500">Vto: ${batchExpiry}</span>` : ''}
+                            </td>
+                            <td class="py-2.5 px-3 text-center font-black whitespace-nowrap ${isIn ? 'text-emerald-700' : 'text-rose-700'}">
+                                ${isIn ? `+${l.qty}` : `-${l.qty}`} ${l.unit || ''}
+                            </td>
+                            <td class="py-2.5 px-3 whitespace-nowrap">${codeBadge}</td>
+                            <td class="py-2.5 px-3">${entityDisplay}</td>
+                            <td class="py-2.5 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">${l.docRef || '-'}</td>
+                            <td class="py-2.5 px-3 text-[11px] text-slate-600 whitespace-nowrap">👤 ${l.operator || 'Jony'}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        function copyTrazabilidadReport() {
+            const { matchingMeds, filteredLogs, labFilter, search, dateFilter } = getFilteredTrazabilidadData();
+            const currentStockSum = matchingMeds.reduce((acc, m) => acc + (parseInt(m.stock) || 0), 0);
+            const totalInSum = filteredLogs.filter(l => l.type === 'IN').reduce((acc, l) => acc + (parseInt(l.qty) || 0), 0);
+            const totalOutSum = filteredLogs.filter(l => l.type === 'OUT').reduce((acc, l) => acc + (parseInt(l.qty) || 0), 0);
+
+            let text = `🔍 INFORME DE TRAZABILIDAD — DROGUERÍA GENERIA\n`;
+            text += `• Fecha Emisión: ${new Date().toLocaleString('es-AR')} | Auditor: ${currentOperator}\n`;
+            text += `• Filtros: Lab=${labFilter === 'ALL' ? 'Todos' : labFilter} | Búsqueda="${search || 'Ninguna'}" | Fecha=${dateFilter || 'Todas'}\n`;
+            text += `• Balance: Stock Actual=${currentStockSum} | Ingresado=+${totalInSum} | Despachado=-${totalOutSum}\n`;
+            text += `-------------------------------------------------------------------\n`;
+            text += `FECHA\tTIPO\tFARMACO\tLOTE\tCANT\tCOD_CLIENTE\tFARMACIA_O_PROVEEDOR\tCOMPROBANTE\tOPERADOR\n`;
+
+            filteredLogs.forEach(l => {
+                const { isIn, lote, resolvedCode, resolvedName } = resolveTrazLogDetails(l);
+                const entityName = isIn ? (resolvedName || 'Proveedor') : (resolvedName || 'Sin cliente');
+                text += `${l.timestamp}\t${isIn ? 'ENTRADA' : 'SALIDA'}\t${l.medName}\t${lote}\t${isIn ? '+' + l.qty : '-' + l.qty}\t${isIn ? 'PROV' : (resolvedCode || '-')}\t${entityName}\t${l.docRef || '-'}\t${l.operator || 'Jony'}\n`;
             });
 
             const dummy = document.createElement('textarea');
@@ -2347,34 +2998,268 @@
             dummy.select();
             document.execCommand('copy');
             document.body.removeChild(dummy);
-            showToast("Planilla copiada (Lista para pegar en Excel)");
+            showToast("📋 Informe de Trazabilidad copiado al portapapeles");
+        }
+
+        function downloadTrazabilidadCSV() {
+            const { matchingMeds, filteredLogs, labFilter, search, dateFilter } = getFilteredTrazabilidadData();
+            if (filteredLogs.length === 0 && matchingMeds.length === 0) {
+                showToast("No hay registros de trazabilidad para exportar");
+                return;
+            }
+
+            const currentStockSum = matchingMeds.reduce((acc, m) => acc + (parseInt(m.stock) || 0), 0);
+            const totalInSum = filteredLogs.filter(l => l.type === 'IN').reduce((acc, l) => acc + (parseInt(l.qty) || 0), 0);
+            const totalOutSum = filteredLogs.filter(l => l.type === 'OUT').reduce((acc, l) => acc + (parseInt(l.qty) || 0), 0);
+
+            let csv = "\uFEFF";
+            csv += `DROGUERIA GENERIA - INFORME OFICIAL DE TRAZABILIDAD (CONTROL DE CALIDAD)\n`;
+            csv += `Laboratorio:;${labFilter === 'ALL' ? 'Todos' : labFilter};Busqueda:;${search || 'Todos'};Fecha:;${dateFilter || 'Todas'}\n`;
+            csv += `Stock Actual Depósito:;${currentStockSum};Total Ingresado:;${totalInSum};Total Despachado:;${totalOutSum}\n\n`;
+            csv += "Fecha;Hora;Tipo_Movimiento;Farmaco_Laboratorio;Lote;Cantidad;Unidad;Cod_Cliente;Farmacia_Destino_o_Proveedor;Nro_Pedido_o_Remito;Operador\n";
+
+            filteredLogs.forEach(l => {
+                const { isIn, lote, resolvedCode, resolvedName } = resolveTrazLogDetails(l);
+                const parts = (l.timestamp || '').split(',');
+                const fFecha = (parts[0] || '').trim();
+                const fHora = (parts[1] || '').trim();
+                const entityName = isIn ? (resolvedName || 'Recepción Proveedor') : (resolvedName || 'Sin cliente');
+                csv += `"${fFecha}";"${fHora}";"${isIn ? 'ENTRADA' : 'SALIDA'}";"${l.medName}";"${lote}";${l.qty};"${l.unit || ''}";"${isIn ? 'PROV' : resolvedCode}";"${entityName}";"${l.docRef || ''}";"${l.operator || 'Jony'}"\n`;
+            });
+
+            const labTag = labFilter !== 'ALL' ? `_${labFilter.replace(/[^a-zA-Z0-9]/g, '_')}` : '';
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Trazabilidad_Generia${labTag}_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            showToast("📥 Excel/CSV de Trazabilidad exportado");
+        }
+
+        // ==========================================
+        // PLANILLA DE CONTROL ESPECIAL
+        // ==========================================
+        function openControlledPlanillaModal() {
+            populateControlledMedFilterOptions();
+            renderControlledPlanillaTable();
+            document.getElementById('controlledPlanillaModal').classList.remove('hidden');
+        }
+
+        function closeControlledPlanillaModal() {
+            document.getElementById('controlledPlanillaModal').classList.add('hidden');
+        }
+
+        function populateControlledMedFilterOptions() {
+            const select = document.getElementById('controlledPlanillaMedFilter');
+            if (!select) return;
+            const currentVal = select.value || 'ALL';
+            const controlledLogs = logs.filter(l => isControlledLogEntry(l));
+            const uniqueNames = Array.from(new Set(controlledLogs.map(l => l.medName).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+            select.innerHTML = `<option value="ALL">Todos los fármacos controlados (${uniqueNames.length})</option>` +
+                uniqueNames.map(name => `<option value="${name}">${name}</option>`).join('');
+            if (uniqueNames.includes(currentVal)) select.value = currentVal;
+        }
+
+        function setControlledPlanillaToday() {
+            const dateInput = document.getElementById('controlledPlanillaDate');
+            if (!dateInput) return;
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            dateInput.value = `${yyyy}-${mm}-${dd}`;
+            renderControlledPlanillaTable();
+        }
+
+        function resetControlledPlanillaFilters() {
+            const dateInput = document.getElementById('controlledPlanillaDate');
+            const medSelect = document.getElementById('controlledPlanillaMedFilter');
+            const searchInput = document.getElementById('controlledPlanillaSearch');
+            if (dateInput) dateInput.value = '';
+            if (medSelect) medSelect.value = 'ALL';
+            if (searchInput) searchInput.value = '';
+            renderControlledPlanillaTable();
+        }
+
+        function matchesLogDateFilter(timestampStr, yyyyMmDd) {
+            if (!yyyyMmDd) return true;
+            if (!timestampStr) return false;
+            const [y, m, d] = yyyyMmDd.split('-');
+            const targetDay = parseInt(d, 10);
+            const targetMonth = parseInt(m, 10);
+            const targetYear = parseInt(y, 10);
+
+            const datePart = timestampStr.split(',')[0].trim();
+            const slashParts = datePart.split('/');
+            if (slashParts.length === 3) {
+                const lDay = parseInt(slashParts[0], 10);
+                const lMonth = parseInt(slashParts[1], 10);
+                const lYear = parseInt(slashParts[2], 10);
+                return lDay === targetDay && lMonth === targetMonth && lYear === targetYear;
+            }
+            return timestampStr.includes(yyyyMmDd);
+        }
+
+        function getStrictControlledLogs() {
+            const search = (document.getElementById('controlledPlanillaSearch')?.value || '').toLowerCase().trim();
+            const dateFilter = document.getElementById('controlledPlanillaDate')?.value || '';
+            const medFilter = document.getElementById('controlledPlanillaMedFilter')?.value || 'ALL';
+
+            return logs.filter(l => {
+                if (!isControlledLogEntry(l)) return false;
+                if (dateFilter && !matchesLogDateFilter(l.timestamp, dateFilter)) return false;
+                if (medFilter !== 'ALL' && l.medName !== medFilter) return false;
+                if (search) {
+                    const matchTxt = (l.medName && l.medName.toLowerCase().includes(search)) ||
+                                     (l.clientName && l.clientName.toLowerCase().includes(search)) ||
+                                     (l.clientCode && l.clientCode.toLowerCase().includes(search)) ||
+                                     (l.docRef && l.docRef.toLowerCase().includes(search)) ||
+                                     (l.notes && l.notes.toLowerCase().includes(search));
+                    if (!matchTxt) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderControlledPlanillaTable() {
+            const tbody = document.getElementById('controlledPlanillaTbody');
+            const mobileCards = document.getElementById('controlledPlanillaMobileCards');
+            const totalBadge = document.getElementById('controlledPlanillaTotalBadge');
+            const controlledLogs = getStrictControlledLogs();
+            const totalUnits = controlledLogs.reduce((acc, l) => acc + (parseInt(l.qty) || 0), 0);
+
+            totalBadge.innerText = `${controlledLogs.length} salidas • Total: ${totalUnits} unid.`;
+
+            if (controlledLogs.length === 0) {
+                if (tbody) tbody.innerHTML = `<tr><td colspan="8" class="text-center py-6 text-slate-400 italic">No hay salidas de fármacos controlados con los filtros seleccionados.</td></tr>`;
+                if (mobileCards) mobileCards.innerHTML = `<p class="text-center py-8 text-xs text-slate-400 italic">No hay salidas de fármacos controlados con los filtros seleccionados.</p>`;
+                return;
+            }
+
+            if (mobileCards) {
+                mobileCards.innerHTML = controlledLogs.map(l => {
+                    let lote = l.batchUsed || 'S/L';
+                    if (lote === 'S/L' && l.notes && l.notes.includes('Lote:')) {
+                        lote = l.notes.split('Lote:')[1]?.trim() || 'S/L';
+                    }
+
+                    return `
+                        <div class="p-3 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-slate-500">${l.timestamp}</span>
+                                <span class="text-xs font-black text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">-${l.qty} ${l.unit || ''}</span>
+                            </div>
+                            <p class="text-xs font-black text-slate-900 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                                <span>${l.medName}</span>
+                            </p>
+                            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-slate-800 truncate">🏥 ${l.clientName || 'Venta Mostrador'}</span>
+                                ${l.clientCode ? `<span class="font-mono font-black text-xs text-amber-950 bg-white px-2 py-0.5 rounded border border-amber-300 shrink-0">${l.clientCode}</span>` : ''}
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-600 pt-0.5">
+                                <span>Lote: <b class="font-mono text-slate-800">${lote}</b></span>
+                                <span>Pedido: <b class="font-mono text-slate-800">${l.docRef || '-'}</b></span>
+                                <span class="font-bold text-indigo-700">👤 ${l.operator || 'Jony'}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (tbody) {
+                tbody.innerHTML = controlledLogs.map(l => {
+                    let lote = l.batchUsed || 'S/L';
+                    if (lote === 'S/L' && l.notes && l.notes.includes('Lote:')) {
+                        lote = l.notes.split('Lote:')[1]?.trim() || 'S/L';
+                    }
+
+                    return `
+                        <tr class="hover:bg-amber-50/60 transition">
+                            <td class="py-2.5 px-3 text-[11px] text-slate-500 whitespace-nowrap">${l.timestamp}</td>
+                            <td class="py-2.5 px-3 font-mono font-bold text-amber-950">${l.clientCode || '-'}</td>
+                            <td class="py-2.5 px-3 font-semibold text-slate-800">${l.clientName || 'Venta Mostrador'}</td>
+                            <td class="py-2.5 px-3 font-bold text-slate-900"><span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>${l.medName}</td>
+                            <td class="py-2.5 px-3 text-center font-black text-rose-700 bg-rose-50/50">${l.qty} ${l.unit || ''}</td>
+                            <td class="py-2.5 px-3 font-mono font-semibold text-slate-700">${lote}</td>
+                            <td class="py-2.5 px-3 font-bold text-slate-700">${l.docRef || '-'}</td>
+                            <td class="py-2.5 px-3 text-[11px] text-slate-600">👤 ${l.operator || 'Jony'}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        function copyControlledPlanillaText() {
+            const controlledLogs = getStrictControlledLogs();
+            if (controlledLogs.length === 0) {
+                showToast("No hay egresos de controlados para copiar con este filtro");
+                return;
+            }
+
+            const totalUnits = controlledLogs.reduce((acc, l) => acc + (parseInt(l.qty) || 0), 0);
+            let text = "FECHA\tHORA\tN° CLIENTE\tFARMACIA\tFARMACO\tCANTIDAD\tUNIDAD\tLOTE\tPEDIDO\tOPERADOR\n";
+            controlledLogs.forEach(l => {
+                let lote = l.batchUsed || 'S/L';
+                if (lote === 'S/L' && l.notes && l.notes.includes('Lote:')) lote = l.notes.split('Lote:')[1]?.trim();
+                const parts = (l.timestamp || '').split(',');
+                const fFecha = (parts[0] || '').trim();
+                const fHora = (parts[1] || '').trim();
+                text += `${fFecha}\t${fHora}\t${l.clientCode || ''}\t${l.clientName || ''}\t${l.medName}\t${l.qty}\t${l.unit || ''}\t${lote}\t${l.docRef}\t${l.operator}\n`;
+            });
+            text += `\t\t\t\tTOTAL FILTRADO:\t${totalUnits}\n`;
+
+            const dummy = document.createElement('textarea');
+            dummy.value = text;
+            document.body.appendChild(dummy);
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            showToast(`Planilla copiada (${controlledLogs.length} salidas • ${totalUnits} unid.)`);
         }
 
         function downloadControlledPlanillaCSV() {
             const controlledLogs = getStrictControlledLogs();
             if (controlledLogs.length === 0) {
-                showToast("No hay egresos de controlados para exportar");
+                showToast("No hay egresos de controlados para exportar con este filtro");
                 return;
             }
 
-            let csv = "Fecha,Nro_Cliente,Farmacia,Farmaco,Cantidad,Unidad,Lote,Nro_Pedido,Operador\n";
+            const dateFilter = document.getElementById('controlledPlanillaDate')?.value || '';
+            const medFilter = document.getElementById('controlledPlanillaMedFilter')?.value || 'ALL';
+            const totalUnits = controlledLogs.reduce((acc, l) => acc + (parseInt(l.qty) || 0), 0);
+
+            let csv = "\uFEFF";
+            csv += `DROGUERIA GENERIA - PLANILLA OFICIAL DE MEDICAMENTOS CONTROLADOS\n`;
+            csv += `Filtro Fecha:;${dateFilter || 'Todas las fechas'};Filtro Farmaco:;${medFilter === 'ALL' ? 'Todos' : medFilter};Total Unidades:;${totalUnits}\n\n`;
+            csv += "Fecha;Hora;Nro_Cliente;Farmacia_Razon_Social;Farmaco_Controlado;Cantidad;Unidad;Lote;Nro_Pedido;Operador\n";
+
             controlledLogs.forEach(l => {
                 let lote = l.batchUsed || 'S/L';
                 if (lote === 'S/L' && l.notes && l.notes.includes('Lote:')) lote = l.notes.split('Lote:')[1]?.trim();
-                csv += `"${l.timestamp}","${l.clientCode || ''}","${l.clientName || ''}","${l.medName}","${l.qty}","${l.unit || ''}","${lote}","${l.docRef}","${l.operator}"\n`;
+                const parts = (l.timestamp || '').split(',');
+                const fFecha = (parts[0] || '').trim();
+                const fHora = (parts[1] || '').trim();
+                csv += `"${fFecha}";"${fHora}";"${l.clientCode || ''}";"${l.clientName || ''}";"${l.medName}";${l.qty};"${l.unit || ''}";"${lote}";"${l.docRef}";"${l.operator}"\n`;
             });
+
+            csv += `;;;;"TOTAL UNIDADES DESPACHADAS:";${totalUnits};;;;\n`;
+
+            const suffixDate = dateFilter ? `_${dateFilter}` : `_${new Date().toISOString().slice(0,10)}`;
+            const suffixMed = medFilter !== 'ALL' ? `_${medFilter.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 20)}` : '';
 
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Planilla_Controlados_Generia_${new Date().toISOString().slice(0,10)}.csv`;
+            a.download = `Planilla_Controlados_Generia${suffixDate}${suffixMed}.csv`;
             a.click();
-            showToast("Descargando archivo CSV");
+            showToast(`📥 Excel/CSV exportado (${controlledLogs.length} salidas • ${totalUnits} unid.)`);
         }
 
         // ==========================================
-        // CLIENTES RALPHARMA (CON CARGA MASIVA Y SINCRONIZACIÓN NUBE)
+        // CLIENTES RALPHARMA
         // ==========================================
         function openClientsModal() {
             const importBox = document.getElementById('clientImportBox');
@@ -2464,7 +3349,7 @@
                         <span class="font-mono font-bold text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">${c.code}</span>
                         <span class="text-xs font-bold text-slate-800 ml-2">${c.name}</span>
                     </div>
-                    <span class="text-[10px] text-slate-400">RalPharma Oficial</span>
+                    <span class="text-[10px] text-slate-400">RalPharma</span>
                 </div>
             `).join('');
         }
@@ -2504,8 +3389,8 @@
             if (type === 'IN') {
                 badge.className = 'text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
                 badge.innerText = 'INGRESO / RECEPCIÓN';
-                title.innerText = 'Ingreso de Psicotrópico (Nuevo o Existente Lote)';
-                submitBtn.className = 'w-1/2 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition';
+                title.innerText = 'Ingreso de Psicotrópico';
+                submitBtn.className = 'w-1/2 py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition';
                 submitBtn.innerText = 'Confirmar Ingreso';
                 clientGroup.classList.add('hidden');
                 controlledBanner.classList.add('hidden');
@@ -2521,8 +3406,8 @@
             } else {
                 badge.className = 'text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-100 text-rose-800';
                 badge.innerText = 'EGRESO / DESPACHO';
-                title.innerText = 'Egreso por Pedido (Selección de Lote)';
-                submitBtn.className = 'w-1/2 py-2 px-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition';
+                title.innerText = 'Egreso por Pedido (FEFO)';
+                submitBtn.className = 'w-1/2 py-2.5 px-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition';
                 submitBtn.innerText = 'Confirmar Egreso';
                 clientGroup.classList.remove('hidden');
                 outBatchGroup.classList.remove('hidden');
@@ -2534,8 +3419,8 @@
 
                 const batchSelect = document.getElementById('txOutBatchSelect');
                 batchSelect.innerHTML = med.batches.map((b, idx) => {
-                    const fefoTag = idx === 0 && b.qty > 0 ? '⭐ [FEFO PRIORITARIO] ' : '';
-                    return `<option value="${idx}" ${b.qty <= 0 ? 'disabled' : ''}>${fefoTag}Lote: ${b.batch} | Vto: ${b.expiry || 'S/F'} | Disp: ${b.qty} ${med.unit}</option>`;
+                    const fefoTag = idx === 0 && b.qty > 0 ? '⭐ [FEFO] ' : '';
+                    return `<option value="${idx}" ${b.qty <= 0 ? 'disabled' : ''}>${fefoTag}Lote: ${b.batch} | Vto: ${b.expiry || 'S/F'} | Disp: ${b.qty}</option>`;
                 }).join('');
 
                 const firstAvailIdx = med.batches.findIndex(b => b.qty > 0);
@@ -2561,7 +3446,7 @@
 
             if (firstAvailIdx >= 0 && selectedIdx > firstAvailIdx) {
                 const older = med.batches[firstAvailIdx];
-                document.getElementById('txFefoWarningMsg').innerText = `El lote ${older.batch} presenta vencimiento anterior (${older.expiry || 'S/F'}) con ${older.qty} ${med.unit} disponibles. Priorice su despacho según normativa FEFO.`;
+                document.getElementById('txFefoWarningMsg').innerText = `El lote ${older.batch} vence antes (${older.expiry || 'S/F'}) con ${older.qty} ${med.unit} disponibles.`;
                 fefoWarning.classList.remove('hidden');
             } else {
                 fefoWarning.classList.add('hidden');
@@ -2618,6 +3503,10 @@
                 if (parts.length > 1) {
                     cCode = parts[0].trim();
                     cName = parts.slice(1).join('-').trim();
+                } else if (/^\d+$/.test(clientRaw)) {
+                    cCode = clientRaw;
+                    const foundClient = clients.find(c => c.code === cCode);
+                    cName = foundClient ? foundClient.name : '';
                 } else {
                     cName = clientRaw;
                 }
@@ -2650,14 +3539,14 @@
             renderApp();
 
             if (isCtrl && type === 'OUT') {
-                showToast(`🟡 Despachado Lote ${batchUsed} por ${currentOperator}. Registrado en Planilla.`);
+                showToast(`🟡 Despachado Lote ${batchUsed} por ${currentOperator}`);
             } else {
                 showToast(`Stock actualizado (${med.stock} ${med.unit}) • Lote ${batchUsed}`);
             }
         }
 
         // ==========================================
-        // PACKING CHECK (VERIFICADOR DE DESPACHO)
+        // PACKING CHECK
         // ==========================================
         function openPackingCheckerModal() {
             packingSessionItems = [];
@@ -2754,7 +3643,7 @@
         }
 
         // ==========================================
-        // GESTIÓN DE FÁRMACOS (CREAR / EDITAR MULTI-LOTE)
+        // GESTIÓN DE FÁRMACOS
         // ==========================================
         function autoDetectControlledInForm() {
             const nameVal = document.getElementById('medName').value || '';
@@ -2775,17 +3664,17 @@
             hiddenInput.value = isControlled ? 'true' : 'false';
 
             if (isControlled) {
-                btnYes.className = "py-2 px-3 rounded-xl border-2 border-amber-500 bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-md transition";
+                btnYes.className = "py-2 px-2.5 rounded-xl border-2 border-amber-500 bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-md transition";
                 dotYes.className = "w-3 h-3 rounded-full bg-slate-950 inline-block";
-                btnNo.className = "py-2 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-500 font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-50 transition";
+                btnNo.className = "py-2 px-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-500 font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-50 transition";
                 dotNo.className = "w-3 h-3 rounded-full border-2 border-slate-300 inline-block";
-                box.className = "sm:col-span-2 bg-amber-50 border-2 border-amber-400 rounded-xl p-3.5 transition shadow-xs";
+                box.className = "sm:col-span-2 bg-amber-50 border-2 border-amber-400 rounded-xl p-3 transition shadow-xs";
             } else {
-                btnNo.className = "py-2 px-3 rounded-xl border-2 border-slate-700 bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md transition";
+                btnNo.className = "py-2 px-2.5 rounded-xl border-2 border-slate-700 bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md transition";
                 dotNo.className = "w-3 h-3 rounded-full bg-emerald-400 inline-block";
-                btnYes.className = "py-2 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-500 font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-amber-50/60 transition";
+                btnYes.className = "py-2 px-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-500 font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-amber-50/60 transition";
                 dotYes.className = "w-3 h-3 rounded-full border-2 border-amber-400 inline-block";
-                box.className = "sm:col-span-2 bg-slate-50 border-2 border-slate-200 rounded-xl p-3.5 transition";
+                box.className = "sm:col-span-2 bg-slate-50 border-2 border-slate-200 rounded-xl p-3 transition";
             }
         }
 
@@ -2801,7 +3690,7 @@
                     <input type="month" value="${batchData.expiry || ''}" class="mf-expiry w-full px-2 py-1 border border-slate-300 rounded text-xs">
                 </div>
                 <div class="col-span-3">
-                    <input type="number" min="0" placeholder="Cant" value="${batchData.qty || 0}" class="mf-qty w-full px-2 py-1 border border-slate-300 rounded text-xs font-bold">
+                    <input type="number" min="0" inputmode="numeric" placeholder="Cant" value="${batchData.qty || 0}" class="mf-qty w-full px-2 py-1 border border-slate-300 rounded text-xs font-bold">
                 </div>
                 <div class="col-span-1 text-right">
                     <button type="button" onclick="this.closest('.grid').remove()" class="text-slate-400 hover:text-rose-600 font-bold px-1">✕</button>
@@ -3124,7 +4013,7 @@
         }
 
         // ==========================================
-        // REPORTE VENCIMIENTOS VENTAS (MULTI-LOTE)
+        // REPORTE VENCIMIENTOS VENTAS
         // ==========================================
         function openExpiryReportModal() {
             const nearExpiryEntries = [];
@@ -3289,9 +4178,9 @@
             if (diffCount > 0) {
                 document.getElementById('filterStatus').value = 'RALPH_DIFF';
                 renderApp();
-                showToast(`📊 Conciliación ejecutada: ${matchedCount} artículos evaluados, ${diffCount} con discrepancia.`);
+                showToast(`📊 Conciliación: ${matchedCount} evaluados, ${diffCount} con discrepancia.`);
             } else {
-                showToast(`✅ Conciliación ejecutada: ${matchedCount} artículos evaluados sin discrepancias.`);
+                showToast(`✅ Conciliación: ${matchedCount} evaluados sin discrepancias.`);
             }
         }
 
@@ -3353,9 +4242,9 @@
 
                 return `
                     <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-bold text-slate-800">${l.medName}</span>
-                            <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full ${badgeStyle}">
+                            <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full shrink-0 ${badgeStyle}">
                                 ${badgeText}
                             </span>
                         </div>
@@ -3370,7 +4259,7 @@
                         ` : ''}
                         <div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5 border-t border-slate-200/60">
                             <span>Doc: <b>${l.docRef}</b> | ${l.notes}</span>
-                            <span class="font-bold text-indigo-600">👤 ${l.operator || 'Jony'}</span>
+                            <span class="font-bold text-indigo-600 shrink-0">👤 ${l.operator || 'Jony'}</span>
                         </div>
                     </div>
                 `;
