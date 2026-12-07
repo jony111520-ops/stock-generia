@@ -94,6 +94,11 @@
                     <span>📥 Remito</span>
                 </button>
 
+                <!-- Botón Armar Pedido Multi-Producto -->
+                <button onclick="openBatchOutflowModal()" class="flex items-center gap-1 px-2.5 py-1.5 bg-rose-700 hover:bg-rose-600 active:bg-rose-800 text-white rounded-lg text-[11px] sm:text-xs font-black shadow-md border border-rose-500 transition whitespace-nowrap">
+                    <span>📤 Pedido</span>
+                </button>
+
                 <!-- Botón Subir Stock RalPharma -->
                 <button onclick="openRalphImportModal()" class="flex items-center gap-1 px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white rounded-lg text-[11px] sm:text-xs font-bold shadow-sm border border-indigo-400 transition whitespace-nowrap">
                     <span>📊 Ralph</span>
@@ -412,6 +417,61 @@
                     <button type="button" onclick="confirmBatchInflow()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs shadow-md transition flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                         <span>Confirmar Ingreso</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Mesa de Despacho - Armar Pedido Multi-Producto (Con Selector de Lote Flexible) -->
+    <div id="batchOutflowModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 max-h-[95vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+                <div class="flex items-center gap-2">
+                    <div class="p-2 bg-rose-100 text-rose-800 rounded-xl border border-rose-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">Armar Pedido Multi-Producto</h3>
+                        <p class="text-[11px] text-slate-500">Cargá cliente y pedido una sola vez, elegí producto/lote y despachá todo junto</p>
+                    </div>
+                </div>
+                <button onclick="closeBatchOutflowModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Cabecera única del Pedido (Teclado numérico directo) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-rose-50/60 p-3 rounded-xl border border-rose-200 mb-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-800 mb-1">Cliente / Farmacia Destino (RalPharma) *</label>
+                    <input list="clientsDataList" id="batchOutClientInput" inputmode="numeric" placeholder="Código oficial (ej: 005992) o farmacia..." class="w-full px-3 py-2 border border-rose-300 rounded-lg text-xs font-bold bg-white focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-800 mb-1">N° de Pedido Oficial *</label>
+                    <input type="text" id="batchOutOrderNum" inputmode="numeric" placeholder="Ej: 9042" class="w-full px-3 py-2 border border-rose-300 rounded-lg text-xs font-black uppercase bg-white focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Lista de productos del pedido -->
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-slate-700 uppercase tracking-wider">Productos del Pedido</span>
+                <button type="button" onclick="addBatchOutflowRow()" class="flex items-center gap-1 px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-900 rounded-lg text-xs font-black transition">
+                    <span>+ Agregar Producto</span>
+                </button>
+            </div>
+
+            <div id="batchOutflowRows" class="flex-1 overflow-y-auto custom-scrollbar space-y-2.5 pr-1 max-h-[46vh] border border-slate-200 rounded-xl p-2 bg-slate-50/50">
+                <!-- Renglones inyectados dinámicamente -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 mt-3">
+                <span class="text-[11px] text-slate-500">Operador: <b id="batchOutOperatorLabel">Jony</b></span>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="closeBatchOutflowModal()" class="px-3 py-2 border border-slate-300 text-slate-700 font-semibold rounded-lg text-xs hover:bg-slate-50">Cancelar</button>
+                    <button type="button" onclick="confirmBatchOutflow()" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-black rounded-lg text-xs shadow-md transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Confirmar y Despachar Todo</span>
                     </button>
                 </div>
             </div>
@@ -2516,6 +2576,277 @@
             closeBatchInflowModal();
             renderApp();
             showToast(`✅ Remito ${remito} asentado: +${totalUnitsAdded} unidades`);
+        }
+
+        // ==========================================
+        // MESA DE DESPACHO: ARMAR PEDIDO MULTI-PRODUCTO
+        // ==========================================
+        function openBatchOutflowModal() {
+            document.getElementById('batchOutClientInput').value = '';
+            document.getElementById('batchOutOrderNum').value = '';
+            const rowsContainer = document.getElementById('batchOutflowRows');
+            rowsContainer.innerHTML = '';
+            addBatchOutflowRow();
+            const opLabel = document.getElementById('batchOutOperatorLabel');
+            if (opLabel) opLabel.innerText = currentOperator;
+            document.getElementById('batchOutflowModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('batchOutClientInput')?.focus(), 100);
+        }
+
+        function closeBatchOutflowModal() {
+            document.getElementById('batchOutflowModal').classList.add('hidden');
+        }
+
+        function addBatchOutflowRow() {
+            const container = document.getElementById('batchOutflowRows');
+            const rowId = 'out-row-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4);
+
+            const div = document.createElement('div');
+            div.id = rowId;
+            div.className = "bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs space-y-2 relative transition";
+
+            div.innerHTML = `
+                <div class="flex items-start justify-between gap-2">
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1 mb-0.5">
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase">Fármaco a Despachar *</label>
+                            <div class="flex items-center gap-1">
+                                <span id="outBadgeCtrl-${rowId}" class="hidden text-[10px] bg-amber-300 text-amber-950 border border-amber-500 font-black px-1.5 py-0.2 rounded">🟡 CONTROLADO</span>
+                                <span id="outBadgeStock-${rowId}" class="hidden text-[10px] bg-slate-100 text-slate-700 border border-slate-300 font-bold px-1.5 py-0.2 rounded">Disp: 0</span>
+                            </div>
+                        </div>
+                        <input list="batchMedsDataList" oninput="onBatchOutMedInput(this, '${rowId}')" placeholder="Escribí droga o nombre (ej: Clonazepam, Tramadol...)" class="out-med-name w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                        <input type="hidden" class="out-med-id" value="">
+                    </div>
+                    <button type="button" onclick="removeBatchOutflowRow('${rowId}')" title="Quitar producto" class="text-slate-400 hover:text-rose-600 p-1 mt-3">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-12 gap-2 text-xs items-end">
+                    <div class="col-span-8 sm:col-span-8">
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase">Lote a Despachar (Podés cambiar al 2° lote)</label>
+                        <select onchange="onBatchOutLotChange('${rowId}')" class="out-batch-select w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-mono font-bold bg-white text-slate-800 focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                            <option value="">Seleccioná primero el fármaco...</option>
+                        </select>
+                    </div>
+                    <div class="col-span-4 sm:col-span-4">
+                        <label class="block text-[10px] font-bold text-slate-700 uppercase">Cantidad *</label>
+                        <input type="number" min="1" inputmode="numeric" pattern="[0-9]*" placeholder="0" class="out-qty w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm font-black text-slate-900 focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div id="outFefoAlert-${rowId}" class="hidden text-[11px] bg-amber-50 border border-amber-300 text-amber-950 px-2 py-1 rounded-lg font-medium">
+                    ⚠️ Estás despachando un <b>2° lote</b> (no el prioritario FEFO) porque lo elegiste manualmente.
+                </div>
+            `;
+
+            container.appendChild(div);
+            return rowId;
+        }
+
+        function removeBatchOutflowRow(rowId) {
+            const el = document.getElementById(rowId);
+            if (el) el.remove();
+        }
+
+        function onBatchOutMedInput(inputEl, rowId) {
+            const val = inputEl.value.trim().toLowerCase();
+            const rowBox = document.getElementById(rowId);
+            if (!rowBox) return;
+
+            const medIdInput = rowBox.querySelector('.out-med-id');
+            const lotSelect = rowBox.querySelector('.out-batch-select');
+            const badgeCtrl = document.getElementById(`outBadgeCtrl-${rowId}`);
+            const badgeStock = document.getElementById(`outBadgeStock-${rowId}`);
+            const fefoAlert = document.getElementById(`outFefoAlert-${rowId}`);
+
+            const med = medications.find(m => m.name.toLowerCase() === val);
+            if (!med) {
+                medIdInput.value = '';
+                lotSelect.innerHTML = `<option value="">Seleccioná un fármaco válido de la lista...</option>`;
+                if (badgeCtrl) badgeCtrl.classList.add('hidden');
+                if (badgeStock) badgeStock.classList.add('hidden');
+                if (fefoAlert) fefoAlert.classList.add('hidden');
+                rowBox.className = "bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs space-y-2 relative transition";
+                return;
+            }
+
+            normalizeMedBatches(med);
+            medIdInput.value = med.id;
+
+            const isCtrl = isMedControlled(med);
+            if (badgeCtrl) {
+                if (isCtrl) {
+                    badgeCtrl.classList.remove('hidden');
+                    rowBox.className = "bg-amber-50/70 p-2.5 rounded-xl border-2 border-amber-400 shadow-xs space-y-2 relative transition";
+                } else {
+                    badgeCtrl.classList.add('hidden');
+                    rowBox.className = "bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs space-y-2 relative transition";
+                }
+            }
+
+            if (badgeStock) {
+                badgeStock.innerText = `Total: ${med.stock} ${med.unit}`;
+                badgeStock.classList.remove('hidden');
+            }
+
+            lotSelect.innerHTML = med.batches.map((b, idx) => {
+                const tag = idx === 0 && b.qty > 0 ? '⭐ [1° FEFO] ' : `[${idx + 1}° Lote] `;
+                return `<option value="${idx}" ${b.qty <= 0 ? 'disabled' : ''}>${tag}${b.batch} | Vto: ${b.expiry || 'S/F'} | Disp: ${b.qty} ${med.unit}</option>`;
+            }).join('');
+
+            const firstAvailIdx = med.batches.findIndex(b => b.qty > 0);
+            if (firstAvailIdx >= 0) lotSelect.value = firstAvailIdx;
+            if (fefoAlert) fefoAlert.classList.add('hidden');
+        }
+
+        function onBatchOutLotChange(rowId) {
+            const rowBox = document.getElementById(rowId);
+            if (!rowBox) return;
+            const medId = rowBox.querySelector('.out-med-id').value;
+            const med = medications.find(m => m.id === medId);
+            if (!med) return;
+            normalizeMedBatches(med);
+
+            const selectedIdx = parseInt(rowBox.querySelector('.out-batch-select').value) || 0;
+            const firstAvailIdx = med.batches.findIndex(b => b.qty > 0);
+            const fefoAlert = document.getElementById(`outFefoAlert-${rowId}`);
+
+            if (fefoAlert) {
+                if (firstAvailIdx >= 0 && selectedIdx > firstAvailIdx) {
+                    fefoAlert.classList.remove('hidden');
+                } else {
+                    fefoAlert.classList.add('hidden');
+                }
+            }
+        }
+
+        function confirmBatchOutflow() {
+            const clientRaw = document.getElementById('batchOutClientInput').value.trim();
+            const orderNum = document.getElementById('batchOutOrderNum').value.trim();
+
+            if (!clientRaw) {
+                showToast("⚠️ Ingresá el Código de Cliente o Farmacia RalPharma");
+                return;
+            }
+            if (!orderNum) {
+                showToast("⚠️ Ingresá el N° de Pedido Oficial");
+                return;
+            }
+
+            const rows = document.querySelectorAll('#batchOutflowRows > div');
+            if (rows.length === 0) {
+                showToast("⚠️ Agregá al menos un producto al pedido");
+                return;
+            }
+
+            let cCode = '';
+            let cName = '';
+            const parts = clientRaw.split('-');
+            if (parts.length > 1) {
+                cCode = parts[0].trim();
+                cName = parts.slice(1).join('-').trim();
+            } else if (/^\d+$/.test(clientRaw)) {
+                cCode = clientRaw;
+                const foundClient = clients.find(c => c.code === cCode);
+                cName = foundClient ? foundClient.name : '';
+            } else {
+                cName = clientRaw;
+            }
+
+            // Validación previa de todos los renglones antes de descontar
+            const plannedItems = [];
+            const batchRequestedMap = {};
+
+            for (let i = 0; i < rows.length; i++) {
+                const r = rows[i];
+                const medId = r.querySelector('.out-med-id')?.value;
+                const medNameText = r.querySelector('.out-med-name')?.value.trim();
+                const batchIdx = parseInt(r.querySelector('.out-batch-select')?.value);
+                const qty = parseInt(r.querySelector('.out-qty')?.value) || 0;
+
+                if (!medNameText && qty === 0) continue;
+
+                const med = medications.find(m => m.id === medId) || medications.find(m => m.name.toLowerCase() === medNameText.toLowerCase());
+                if (!med) {
+                    showToast(`⚠️ Renglón #${i + 1}: seleccioná un fármaco válido de la lista`);
+                    return;
+                }
+                normalizeMedBatches(med);
+
+                if (isNaN(batchIdx) || !med.batches[batchIdx]) {
+                    showToast(`⚠️ ${med.name}: seleccioná un lote válido`);
+                    return;
+                }
+                if (qty <= 0) {
+                    showToast(`⚠️ ${med.name}: ingresá una cantidad mayor a 0`);
+                    return;
+                }
+
+                const key = `${med.id}__${batchIdx}`;
+                batchRequestedMap[key] = (batchRequestedMap[key] || 0) + qty;
+                if (batchRequestedMap[key] > med.batches[batchIdx].qty) {
+                    showToast(`⚠️ ${med.name} (Lote ${med.batches[batchIdx].batch}): solo hay ${med.batches[batchIdx].qty} ${med.unit} disponibles`);
+                    return;
+                }
+
+                plannedItems.push({ med, batchIdx, qty });
+            }
+
+            if (plannedItems.length === 0) {
+                showToast("⚠️ Completá al menos un producto y cantidad para despachar");
+                return;
+            }
+
+            const nowStr = new Date().toLocaleString('es-AR');
+            let totalUnitsOut = 0;
+            let controlledCount = 0;
+
+            plannedItems.forEach(item => {
+                const { med, batchIdx, qty } = item;
+                normalizeMedBatches(med);
+                const prevStock = med.stock;
+                const chosenBatch = med.batches[batchIdx];
+                const batchCodeUsed = chosenBatch.batch;
+
+                deductStockFromBatch(med, batchIdx, qty);
+                if (typeof med.ralphStock === 'number') {
+                    med.ralphStock = Math.max(0, med.ralphStock - qty);
+                }
+
+                const isCtrl = isMedControlled(med);
+                if (isCtrl) controlledCount++;
+
+                logs.unshift({
+                    id: 'log-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
+                    timestamp: nowStr,
+                    medId: med.id,
+                    medName: `${med.name} (${med.lab})`,
+                    isControlled: isCtrl,
+                    type: 'OUT',
+                    qty: qty,
+                    unit: med.unit,
+                    batchUsed: batchCodeUsed,
+                    docRef: orderNum,
+                    clientCode: cCode,
+                    clientName: cName,
+                    operator: currentOperator,
+                    balanceBefore: prevStock,
+                    balanceAfter: med.stock,
+                    notes: `Pedido Multi-Ítem ${orderNum} | Lote: ${batchCodeUsed}${batchIdx > 0 ? ' (2° Lote)' : ''}`
+                });
+
+                totalUnitsOut += qty;
+            });
+
+            saveMeds();
+            saveLogs();
+            closeBatchOutflowModal();
+            renderApp();
+
+            const ctrlMsg = controlledCount > 0 ? ` (${controlledCount} controlados)` : '';
+            showToast(`✅ Pedido ${orderNum} despachado: ${plannedItems.length} ítems / ${totalUnitsOut} unid.${ctrlMsg}`);
         }
 
         // ==========================================
